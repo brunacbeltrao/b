@@ -5,6 +5,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { Sidebar, TAB_LABELS } from './components/Sidebar';
 import { NavigationTab } from './types';
 import { TopBar } from './components/TopBar';
+import { DemoBanner } from './components/DemoBanner';
 import { CockpitView } from './components/views/CockpitView';
 import { CalendarView } from './components/views/CalendarView';
 import { FdrGraduacaoView } from './components/views/FdrGraduacaoView';
@@ -92,6 +93,7 @@ const MainLayout: React.FC = () => {
       <Sidebar />
 
       <div className="flex-1 flex flex-col min-w-0 h-[100dvh] overflow-y-auto overscroll-y-contain">
+        <DemoBanner />
         <TopBar />
 
         <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-28 lg:pt-8 lg:pb-16">

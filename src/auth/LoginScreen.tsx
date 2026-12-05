@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BrandBIcon } from '../components/BrandB';
 import { Button, Input, Label } from '../components/ui';
-import { login } from './session';
+import { enterDemo, login } from './session';
 
 const MESSAGES = {
   invalid: 'Senha incorreta.',
@@ -54,6 +54,19 @@ export const LoginScreen: React.FC<{ onSuccess: () => void }> = ({ onSuccess }) 
         <Button type="submit" variant="primary" className="w-full" disabled={busy || !password.trim()}>
           {busy ? 'Entrando…' : 'Entrar'}
         </Button>
+        <div className="pt-4 border-t border-[#e6e4e8] text-center">
+          <button
+            type="button"
+            onClick={() => {
+              enterDemo();
+              onSuccess();
+            }}
+            className="text-sm font-medium text-[#8b1538] hover:underline"
+          >
+            Ver demonstração
+          </button>
+          <p className="mt-1 text-xs text-stone-500">Explore o app com dados de exemplo, sem senha.</p>
+        </div>
       </form>
     </div>
   );
