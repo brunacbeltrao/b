@@ -89,10 +89,10 @@ export const RotinaBemEstarView: React.FC = () => {
                       checked={h.completed}
                       onChange={() => toggleHabit(h.id)}
                       aria-label={h.name}
-                      className="w-4 h-4 accent-[#8b1538] shrink-0 cursor-pointer"
+                      className="w-4 h-4 accent-[#ff2e88] shrink-0 cursor-pointer"
                     />
                     <button onClick={() => toggleHabit(h.id)} className="flex-1 min-w-0 text-left">
-                      <div className={cx('text-sm', h.completed ? 'text-stone-500' : 'text-[#1c1a1e]')}>{h.name}</div>
+                      <div className={cx('text-sm', h.completed ? 'text-stone-500' : 'text-[#2a1215]')}>{h.name}</div>
                       <div className="text-xs text-stone-500">{h.category}</div>
                     </button>
                     {h.streak > 0 && (
@@ -137,8 +137,8 @@ export const RotinaBemEstarView: React.FC = () => {
                       className={cx(
                         'h-9 px-3 rounded-md border text-sm transition-colors',
                         on
-                          ? 'bg-[#f7ecef] border-[#ead3da] text-[#6f0f2c] font-medium'
-                          : 'bg-white border-[#e6e4e8] text-stone-600 hover:border-stone-300',
+                          ? 'bg-[#ffb3d1] border-[#e8a6be] text-[#8a0b20] font-medium'
+                          : 'bg-white border-[#2a1215] text-stone-600 hover:border-stone-300',
                       )}
                     >
                       {on ? '✓ ' : ''}
@@ -156,11 +156,11 @@ export const RotinaBemEstarView: React.FC = () => {
               ) : (
                 <div className="text-sm text-stone-600">
                   Última noite registrada:{' '}
-                  <span className="text-[#1c1a1e] font-medium tabular-nums">
+                  <span className="text-[#2a1215] font-medium tabular-nums">
                     {hoursLabel(sleepLogs[sleepLogs.length - 1].totalHours)}
                   </span>{' '}
                   ({sleepLogs[sleepLogs.length - 1].bedTime}–{sleepLogs[sleepLogs.length - 1].wakeTime})
-                  <button onClick={() => setTab('sono')} className="block mt-2 text-[#8b1538] hover:underline">
+                  <button onClick={() => setTab('sono')} className="block mt-2 text-[#c8102e] hover:underline">
                     Ver semana
                   </button>
                 </div>
@@ -179,7 +179,7 @@ export const RotinaBemEstarView: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-xs text-stone-500 border-b border-[#e6e4e8]">
+                <tr className="text-left text-xs text-stone-500 border-b border-[#2a1215]">
                   <th className="font-medium px-5 py-2">Dia</th>
                   {ACTIVITIES.map((a) => (
                     <th key={a.key} className="font-medium px-3 py-2 text-center">
@@ -189,13 +189,13 @@ export const RotinaBemEstarView: React.FC = () => {
                   <th className="font-medium px-5 py-2 hidden md:table-cell">Notas</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e6e4e8]">
+              <tbody className="divide-y divide-[#e8a6be]">
                 {DAYS.map((d) => {
                   const day = workoutWeek[d] || { musculacao: false };
                   const isToday = d === todayName;
                   return (
-                    <tr key={d} className={cx(isToday && 'bg-[#fbf7f8]')}>
-                      <td className={cx('px-5 py-2.5', isToday ? 'text-[#8b1538] font-medium' : 'text-[#1c1a1e]')}>
+                    <tr key={d} className={cx(isToday && 'bg-[#fff8f0]')}>
+                      <td className={cx('px-5 py-2.5', isToday ? 'text-[#c8102e] font-medium' : 'text-[#2a1215]')}>
                         {d}
                       </td>
                       {ACTIVITIES.map((a) => (
@@ -205,7 +205,7 @@ export const RotinaBemEstarView: React.FC = () => {
                             checked={!!day[a.key]}
                             onChange={() => toggleWorkoutActivity(d, a.key)}
                             aria-label={`${a.label} na ${d}`}
-                            className="w-4 h-4 accent-[#8b1538] cursor-pointer"
+                            className="w-4 h-4 accent-[#ff2e88] cursor-pointer"
                           />
                         </td>
                       ))}
@@ -227,7 +227,7 @@ export const RotinaBemEstarView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs text-stone-500 border-b border-[#e6e4e8]">
+                  <tr className="text-left text-xs text-stone-500 border-b border-[#2a1215]">
                     <th className="font-medium px-5 py-2">Noite</th>
                     <th className="font-medium px-3 py-2">Dormiu</th>
                     <th className="font-medium px-3 py-2">Acordou</th>
@@ -235,10 +235,10 @@ export const RotinaBemEstarView: React.FC = () => {
                     <th className="font-medium px-5 py-2">Qualidade</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e6e4e8]">
+                <tbody className="divide-y divide-[#e8a6be]">
                   {sleepLogs.map((log) => (
                     <tr key={log.id}>
-                      <td className="px-5 py-2 text-[#1c1a1e] whitespace-nowrap">{log.dayName}</td>
+                      <td className="px-5 py-2 text-[#2a1215] whitespace-nowrap">{log.dayName}</td>
                       <td className="px-3 py-2">
                         <Input
                           type="time"
@@ -260,7 +260,7 @@ export const RotinaBemEstarView: React.FC = () => {
                       <td
                         className={cx(
                           'px-3 py-2 text-right tabular-nums',
-                          log.totalHours < 7 ? 'text-[#8b1538] font-medium' : 'text-[#1c1a1e]',
+                          log.totalHours < 7 ? 'text-[#c8102e] font-medium' : 'text-[#2a1215]',
                         )}
                       >
                         {hoursLabel(log.totalHours)}

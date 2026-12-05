@@ -39,35 +39,35 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     switch (variant) {
       case 'leaf':
         variantStyles =
-          'bg-[#8b1538] text-white hover:bg-[#6f0f2c]';
+          'bg-[#c8102e] text-white hover:bg-[#a00d25]';
         break;
       case 'soft':
         variantStyles =
-          'bg-white text-[#1c1a1e] border border-[#e6e4e8] hover:border-stone-300';
+          'bg-white text-[#2a1215] border border-[#2a1215] hover:border-stone-300';
         break;
       case 'ghost':
         variantStyles = 'bg-transparent text-stone-800 hover:bg-stone-100';
         break;
       case 'outline':
         variantStyles =
-          'bg-transparent border border-[#e6e4e8] text-[#1c1a1e] hover:border-stone-300';
+          'bg-transparent border border-[#2a1215] text-[#2a1215] hover:border-stone-300';
         break;
       case 'default':
         variantStyles =
-          'bg-[#1c1a1e] text-white hover:bg-stone-800';
+          'bg-[#2a1215] text-white hover:bg-stone-800';
         break;
       case 'destructive':
         variantStyles =
-          'bg-white text-[#8b1538] border border-[#ead3da] hover:bg-[#f7ecef]';
+          'bg-white text-[#c8102e] border border-[#e8a6be] hover:bg-[#ffb3d1]';
         break;
       case 'link':
         variantStyles =
-          'bg-transparent text-[#8b1538] hover:underline p-0 h-auto font-normal';
+          'bg-transparent text-[#c8102e] hover:underline p-0 h-auto font-normal';
         break;
       case 'chip':
         variantStyles = active
-          ? 'bg-[#f7ecef] text-[#6f0f2c] font-medium rounded-full border border-[#ead3da]'
-          : 'bg-white text-stone-600 hover:text-stone-900 border border-[#e6e4e8] rounded-full hover:bg-stone-50';
+          ? 'bg-[#ffb3d1] text-[#8a0b20] font-medium rounded-full border border-[#e8a6be]'
+          : 'bg-white text-stone-600 hover:text-stone-900 border border-[#2a1215] rounded-full hover:bg-stone-50';
         break;
     }
 

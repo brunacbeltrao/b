@@ -90,7 +90,7 @@ export const SimuladorPage: React.FC = () => {
               Simule o impacto de notas no CR, MC e MCN sem alterar o histórico real.
             </p>
           </div>
-          <div className="flex items-center gap-1.5 bg-stone-100 p-1 rounded-xl border border-[#e6e4e8]">
+          <div className="flex items-center gap-1.5 bg-stone-100 p-1 rounded-xl border border-[#2a1215]">
             <Button
               variant="ghost"
               size="sm"
@@ -115,7 +115,7 @@ export const SimuladorPage: React.FC = () => {
         <div className="space-y-6">
           {/* Cartões de Comparação: Atual vs Simulado */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-2">
+            <div className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-xs font-medium text-stone-400">CR (Rendimento)</span>
                 <span className="font-mono text-emerald-700 font-semibold">
@@ -137,12 +137,12 @@ export const SimuladorPage: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <p className="text-[11px] text-stone-400 pt-1 border-t border-[#e6e4e8]">
+              <p className="text-[11px] text-stone-400 pt-1 border-t border-[#2a1215]">
                 {resultadoSimulacao.simulado.chComNota}h computadas com nota.
               </p>
             </div>
 
-            <div className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-2">
+            <div className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-xs font-medium text-stone-400">MC (Conclusão)</span>
                 <span className="font-mono text-emerald-700 font-semibold">
@@ -164,12 +164,12 @@ export const SimuladorPage: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <p className="text-[11px] text-stone-400 pt-1 border-t border-[#e6e4e8]">
+              <p className="text-[11px] text-stone-400 pt-1 border-t border-[#2a1215]">
                 {resultadoSimulacao.simulado.chAprovada}h aprovadas com êxito.
               </p>
             </div>
 
-            <div className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-2">
+            <div className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-xs font-medium text-stone-400">MCN Normalizada</span>
                 <span className="font-mono text-stone-500">
@@ -193,14 +193,14 @@ export const SimuladorPage: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <p className="text-[11px] text-stone-400 pt-1 border-t border-[#e6e4e8]">
+              <p className="text-[11px] text-stone-400 pt-1 border-t border-[#2a1215]">
                 Padronizada na média dos concluintes.
               </p>
             </div>
           </div>
 
           {/* Atalhos Rápidos */}
-          <div className="p-4 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="p-4 bg-white rounded-2xl border border-[#2a1215] shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
             <span className="text-xs font-medium text-stone-400">Atalhos rápidos:</span>
             <div className="flex flex-wrap items-center gap-1.5">
               <Button
@@ -236,14 +236,14 @@ export const SimuladorPage: React.FC = () => {
           </div>
 
           {/* Tabela de Disciplinas Matriculadas em 2026.2 */}
-          <div className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-4">
-            <div className="pb-2 border-b border-[#e6e4e8]">
+          <div className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-4">
+            <div className="pb-2 border-b border-[#2a1215]">
               <span className="text-xs font-medium text-stone-400 block">Disciplinas em Avaliação</span>
               <h3 className="font-bold text-sm text-stone-900">
                 Semestre 2026.2 ({matriculadas.reduce((s, m) => s + m.componente.ch, 0)}h)
               </h3>
             </div>
-            <div className="divide-y divide-[#e6e4e8]">
+            <div className="divide-y divide-[#e8a6be]">
               {matriculadas.map(({ componente }) => {
                 const notaAtual = notasSimuladas[componente.codigo] ?? 7.0;
                 const situacaoAtual = situacoesSimuladas[componente.codigo] ?? 'APR';
@@ -274,7 +274,7 @@ export const SimuladorPage: React.FC = () => {
                             [componente.codigo]: e.target.value as 'APR' | 'REP',
                           })
                         }
-                        className="h-8 px-2.5 text-xs rounded-xl border border-[#e6e4e8] bg-white text-stone-800"
+                        className="h-8 px-2.5 text-xs rounded-xl border border-[#2a1215] bg-white text-stone-800"
                       >
                         <option value="APR">Aprovação</option>
                         <option value="REP">Reprovação</option>
@@ -292,7 +292,7 @@ export const SimuladorPage: React.FC = () => {
                               [componente.codigo]: parseFloat(e.target.value),
                             })
                           }
-                          className="w-24 accent-[#8b1538] cursor-pointer"
+                          className="w-24 accent-[#ff2e88] cursor-pointer"
                         />
                         <input
                           type="number"
@@ -309,7 +309,7 @@ export const SimuladorPage: React.FC = () => {
                               ),
                             })
                           }
-                          className="w-16 h-8 px-2 text-center font-mono text-xs rounded-xl border border-[#e6e4e8] bg-white text-stone-800"
+                          className="w-16 h-8 px-2 text-center font-mono text-xs rounded-xl border border-[#2a1215] bg-white text-stone-800"
                         />
                       </div>
                     </div>
@@ -319,14 +319,14 @@ export const SimuladorPage: React.FC = () => {
             </div>
 
             {/* Salvar Cenário */}
-            <form onSubmit={handleSalvarCenario} className="pt-3 border-t border-[#e6e4e8] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+            <form onSubmit={handleSalvarCenario} className="pt-3 border-t border-[#2a1215] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
               <div className="flex-1 flex items-center gap-2">
                 <input
                   type="text"
                   placeholder="Nome do cenário para salvar..."
                   value={nomeCenarioParaSalvar}
                   onChange={(e) => setNomeCenarioParaSalvar(e.target.value)}
-                  className="p-2 rounded-xl border border-[#e6e4e8] bg-white max-w-sm text-xs text-stone-800"
+                  className="p-2 rounded-xl border border-[#2a1215] bg-white max-w-sm text-xs text-stone-800"
                 />
                 <Button
                   type="submit"
@@ -348,13 +348,13 @@ export const SimuladorPage: React.FC = () => {
 
           {/* Cenários Salvos */}
           {store.cenarios.length > 0 && (
-            <div className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-3">
+            <div className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-3">
               <span className="text-xs font-medium text-stone-400 block">Cenários Gravados</span>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {store.cenarios.map((cenario) => (
                   <div
                     key={cenario.id}
-                    className="p-3 rounded-xl border border-[#e6e4e8] bg-[#f6f5f7] flex flex-col justify-between gap-2"
+                    className="p-3 rounded-xl border border-[#2a1215] bg-[#ffe4ee] flex flex-col justify-between gap-2"
                   >
                     <div>
                       <h4 className="font-semibold text-xs text-stone-900">
@@ -366,7 +366,7 @@ export const SimuladorPage: React.FC = () => {
                           .join(' • ')}
                       </p>
                     </div>
-                    <div className="pt-2 border-t border-[#e6e4e8] flex items-center justify-between text-xs">
+                    <div className="pt-2 border-t border-[#2a1215] flex items-center justify-between text-xs">
                       <Button
                         variant="link"
                         size="sm"
@@ -395,7 +395,7 @@ export const SimuladorPage: React.FC = () => {
 
       {abaAtiva === 'inverso' && (
         <div className="space-y-6">
-          <div className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-4">
+          <div className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-4">
             <div>
               <span className="text-xs font-medium text-stone-400 block">Planejamento Reverso</span>
               <h3 className="font-bold text-sm text-stone-900">
@@ -417,7 +417,7 @@ export const SimuladorPage: React.FC = () => {
                   step="0.05"
                   value={crAlvo}
                   onChange={(e) => setCrAlvo(parseFloat(e.target.value) || 0)}
-                  className="w-full p-2.5 rounded-xl border border-[#e6e4e8] bg-white font-mono text-stone-800"
+                  className="w-full p-2.5 rounded-xl border border-[#2a1215] bg-white font-mono text-stone-800"
                 />
                 <span className="text-[11px] text-stone-400">Ex: 8,50 ou 9,00</span>
               </div>
@@ -431,7 +431,7 @@ export const SimuladorPage: React.FC = () => {
                   step="30"
                   value={chRestante}
                   onChange={(e) => setChRestante(parseInt(e.target.value, 10) || 0)}
-                  className="w-full p-2.5 rounded-xl border border-[#e6e4e8] bg-white font-mono text-stone-800"
+                  className="w-full p-2.5 rounded-xl border border-[#2a1215] bg-white font-mono text-stone-800"
                 />
                 <span className="text-[11px] text-stone-400">Padrão: 2.700h</span>
               </div>
@@ -439,12 +439,12 @@ export const SimuladorPage: React.FC = () => {
                 <label className="block text-stone-500 mb-1">
                   Atividades sem Nota
                 </label>
-                <label className="flex items-center gap-2 p-2.5 rounded-xl border border-[#e6e4e8] bg-[#f6f5f7] cursor-pointer">
+                <label className="flex items-center gap-2 p-2.5 rounded-xl border border-[#2a1215] bg-[#ffe4ee] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={excluirComplementares}
                     onChange={(e) => setExcluirComplementares(e.target.checked)}
-                    className="accent-[#8b1538] rounded"
+                    className="accent-[#ff2e88] rounded"
                   />
                   <span className="text-xs text-stone-700">
                     Excluir 240h complementares ({chFuturaComNota}h com nota)
@@ -454,7 +454,7 @@ export const SimuladorPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-6 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-4">
+          <div className="p-6 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-medium text-stone-400 block">
@@ -475,14 +475,14 @@ export const SimuladorPage: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <div className="text-right sm:border-l sm:pl-6 border-[#e6e4e8]">
+              <div className="text-right sm:border-l sm:pl-6 border-[#2a1215]">
                 <span className="text-xs text-stone-400 block">Teto com nota 10 em tudo:</span>
                 <p className="text-xl font-light font-mono text-stone-900">
                   CR {resultadoInverso.teto.toFixed(3).replace('.', ',')}
                 </p>
               </div>
             </div>
-            <div className="text-xs leading-relaxed text-stone-600 pt-3 border-t border-[#e6e4e8]">
+            <div className="text-xs leading-relaxed text-stone-600 pt-3 border-t border-[#2a1215]">
               {resultadoInverso.possivel ? (
                 <p>
                   Meta viável: mantendo média ponderada de{' '}

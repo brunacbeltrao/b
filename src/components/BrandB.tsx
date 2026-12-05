@@ -8,19 +8,19 @@ interface BrandBIconProps {
 }
 
 const SIZES = {
-  sm: 'w-7 h-7 text-[15px] rounded-md',
-  md: 'w-8 h-8 text-base rounded-lg',
-  lg: 'w-10 h-10 text-lg rounded-lg',
-  xl: 'w-12 h-12 text-xl rounded-xl',
+  sm: 'w-7 h-7 text-[16px]',
+  md: 'w-9 h-9 text-[19px]',
+  lg: 'w-11 h-11 text-[23px]',
+  xl: 'w-14 h-14 text-[29px]',
 };
 
-/** Monogram: a serif "B" on the brand bordeaux. */
+/** Monograma: um "b" em sticker rosa choque, contorno cacau e sombra dura, levemente torto. */
 export const BrandBIcon: React.FC<BrandBIconProps> = ({ size = 'md', className = '' }) => (
   <div
     aria-hidden="true"
-    className={`flex items-center justify-center shrink-0 select-none bg-[#8b1538] text-white font-display leading-none ${SIZES[size]} ${className}`}
+    className={`flex items-center justify-center shrink-0 select-none rounded-full bg-[#ff2e88] text-[#2a1215] border-2 border-[#2a1215] shadow-[3px_3px_0_0_#2a1215] font-extrabold tracking-tight leading-none -rotate-6 ${SIZES[size]} ${className}`}
   >
-    B
+    b
   </div>
 );
 
@@ -34,8 +34,8 @@ export const BrandBLogo: React.FC<BrandBLogoProps> = ({ subtitle, className = ''
   <div className={`flex items-center gap-2.5 ${className}`}>
     <BrandBIcon size={size} />
     <div className="min-w-0 leading-tight">
-      <div className="text-[15px] font-semibold text-[#1c1a1e]">Bruna OS</div>
-      {subtitle && <div className="text-xs text-stone-500 truncate">{subtitle}</div>}
+      <div className="text-[19px] font-extrabold tracking-tight text-[#2a1215]">bruna os</div>
+      {subtitle && <div className="zine-label text-stone-500 truncate">{subtitle}</div>}
     </div>
   </div>
 );

@@ -125,23 +125,23 @@ export const WeeklyReviewView: React.FC = () => {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2 mb-5">
-        <div className="flex items-center rounded-md border border-[#e6e4e8] bg-white">
-          <button onClick={() => setStart((s) => addDays(s, -7))} aria-label="Semana anterior" className="h-9 w-9 flex items-center justify-center text-stone-600 hover:text-[#1c1a1e]">
+        <div className="flex items-center rounded-md border border-[#2a1215] bg-white">
+          <button onClick={() => setStart((s) => addDays(s, -7))} aria-label="Semana anterior" className="h-9 w-9 flex items-center justify-center text-stone-600 hover:text-[#2a1215]">
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <button onClick={() => setStart(defaultWeek())} className="h-9 px-2 text-sm border-x border-[#e6e4e8] text-[#1c1a1e]">
+          <button onClick={() => setStart(defaultWeek())} className="h-9 px-2 text-sm border-x border-[#2a1215] text-[#2a1215]">
             Esta semana
           </button>
           <button
             onClick={() => setStart((s) => addDays(s, 7))}
             disabled={addDays(start, 7) > today}
             aria-label="Próxima semana"
-            className="h-9 w-9 flex items-center justify-center text-stone-600 hover:text-[#1c1a1e] disabled:text-stone-300"
+            className="h-9 w-9 flex items-center justify-center text-stone-600 hover:text-[#2a1215] disabled:text-stone-300"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
-        <span className="text-sm font-medium text-[#1c1a1e]">{rangeLabel(start)}</span>
+        <span className="text-sm font-medium text-[#2a1215]">{rangeLabel(start)}</span>
         {existing && <span className="text-xs text-stone-500">revisão salva</span>}
       </div>
 
@@ -153,7 +153,7 @@ export const WeeklyReviewView: React.FC = () => {
             ) : (
               <ul className="space-y-1.5">
                 {summary.done.map((p, i) => (
-                  <li key={i} className="text-sm text-[#1c1a1e] leading-snug">
+                  <li key={i} className="text-sm text-[#2a1215] leading-snug">
                     · {p.text}
                   </li>
                 ))}
@@ -167,7 +167,7 @@ export const WeeklyReviewView: React.FC = () => {
             ) : (
               <ul className="space-y-1.5">
                 {summary.late.map((t, i) => (
-                  <li key={i} className="text-sm text-[#8b1538] leading-snug">
+                  <li key={i} className="text-sm text-[#c8102e] leading-snug">
                     · {t}
                   </li>
                 ))}
@@ -182,7 +182,7 @@ export const WeeklyReviewView: React.FC = () => {
               <ul className="space-y-1.5">
                 {summary.topCategories.map(([cat, total]) => (
                   <li key={cat} className="flex justify-between gap-3 text-sm">
-                    <span className="text-[#1c1a1e]">{cat}</span>
+                    <span className="text-[#2a1215]">{cat}</span>
                     <span className="tabular-nums text-stone-600">{BRL.format(total)}</span>
                   </li>
                 ))}
@@ -197,9 +197,9 @@ export const WeeklyReviewView: React.FC = () => {
               <ul className="space-y-2">
                 {summary.habitRows.map((h) => (
                   <li key={h.name} className="flex items-center gap-3 text-sm">
-                    <span className="flex-1 min-w-0 truncate text-[#1c1a1e]">{h.name}</span>
+                    <span className="flex-1 min-w-0 truncate text-[#2a1215]">{h.name}</span>
                     <span className="w-24 h-1.5 rounded-full bg-stone-100 overflow-hidden shrink-0">
-                      <span className="block h-full bg-[#8b1538] rounded-full" style={{ width: `${(h.count / summary.daysElapsed) * 100}%` }} />
+                      <span className="block h-full bg-[#c8102e] rounded-full" style={{ width: `${(h.count / summary.daysElapsed) * 100}%` }} />
                     </span>
                     <span className="w-10 text-right tabular-nums text-stone-600 text-xs">
                       {h.count}/{summary.daysElapsed}
@@ -239,7 +239,7 @@ export const WeeklyReviewView: React.FC = () => {
                     aria-label={`Energia ${v} de 5`}
                     className={cx(
                       'h-8 w-9 rounded-md border text-sm tabular-nums',
-                      draft.energy === v ? 'border-[#ead3da] bg-[#f7ecef] text-[#6f0f2c] font-medium' : 'border-[#e6e4e8] text-stone-600',
+                      draft.energy === v ? 'border-[#e8a6be] bg-[#ffb3d1] text-[#8a0b20] font-medium' : 'border-[#2a1215] text-stone-600',
                     )}
                   >
                     {v}

@@ -100,7 +100,7 @@ export const SubscriptionsSection: React.FC = () => {
       {smallOnes.length >= 3 && (
         <p className="mb-5 text-[13px] text-stone-700">
           As {smallOnes.length} assinaturas pequenas (até R$ 60 por mês) somam{' '}
-          <span className="font-medium text-[#1c1a1e]">{BRL.format(smallPerYear)} por ano</span>.
+          <span className="font-medium text-[#2a1215]">{BRL.format(smallPerYear)} por ano</span>.
         </p>
       )}
 
@@ -119,7 +119,7 @@ export const SubscriptionsSection: React.FC = () => {
       ) : (
         <div className="space-y-5">
           <Panel title="Ativas" meta={active.length} bodyClassName="!pt-0">
-            <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+            <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
               {active.map((s) => {
                 const days = s.date ? daysUntil(s.date, today) : null;
                 const soon = days !== null && days <= s.alertDays;
@@ -127,7 +127,7 @@ export const SubscriptionsSection: React.FC = () => {
                   <li key={s.id} className="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 py-3">
                     <button onClick={() => setEditing(s)} className="min-w-0 flex-1 text-left">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-[#1c1a1e] truncate">{s.name}</span>
+                        <span className="text-sm font-medium text-[#2a1215] truncate">{s.name}</span>
                         {soon && (
                           <Tag tone="brand">
                             <Bell className="w-3 h-3 mr-1" />
@@ -142,7 +142,7 @@ export const SubscriptionsSection: React.FC = () => {
                       </div>
                     </button>
                     <div className="text-right shrink-0">
-                      <div className="text-sm font-medium tabular-nums text-[#1c1a1e]">
+                      <div className="text-sm font-medium tabular-nums text-[#2a1215]">
                         {s.amount ? BRL.format(s.amount) : '—'}
                       </div>
                       {s.cycle === 'anual' && s.amount ? (
@@ -161,7 +161,7 @@ export const SubscriptionsSection: React.FC = () => {
           </Panel>
           {cancelled.length > 0 && (
             <Panel title="Canceladas" meta={cancelled.length} bodyClassName="!pt-0">
-              <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+              <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
                 {cancelled.map((s) => (
                   <li key={s.id}>
                     <button onClick={() => setEditing(s)} className="w-full flex items-center justify-between gap-3 py-2.5 text-left">
@@ -285,7 +285,7 @@ const SubscriptionModal: React.FC<{
           <Textarea id="sub-notes" rows={2} value={draft.notes || ''} onChange={(e) => set({ notes: e.target.value || undefined })} />
         </div>
         <label className="flex items-center gap-2 text-sm text-stone-700">
-          <input type="checkbox" checked={!draft.active} onChange={(e) => set({ active: !e.target.checked })} className="accent-[#8b1538]" />
+          <input type="checkbox" checked={!draft.active} onChange={(e) => set({ active: !e.target.checked })} className="accent-[#ff2e88]" />
           Cancelei esta assinatura
         </label>
         {error && <p className="text-[13px] text-amber-800">{error}</p>}

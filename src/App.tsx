@@ -35,7 +35,7 @@ const GoogleReturnNotice: React.FC = () => {
   return (
     <div
       role="status"
-      className="fixed z-[60] left-1/2 -translate-x-1/2 bottom-20 lg:bottom-6 max-w-[calc(100vw-2rem)] flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#1c1a1e] text-white text-sm shadow-lg"
+      className="fixed z-[60] left-1/2 -translate-x-1/2 bottom-20 lg:bottom-6 max-w-[calc(100vw-2rem)] flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#2a1215] text-white text-sm shadow-lg"
     >
       {result === 'conectado'
         ? 'Google conectado. A agenda e as faturas do Gmail já aparecem aqui.'
@@ -89,7 +89,7 @@ const MainLayout: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-[100dvh] flex bg-[#f6f5f7] text-[#1c1a1e]">
+    <div className="min-h-[100dvh] flex text-[#2a1215]">
       <Sidebar />
 
       <div className="flex-1 flex flex-col min-w-0 h-[100dvh] overflow-y-auto overscroll-y-contain">
@@ -114,7 +114,7 @@ const MainLayout: React.FC = () => {
       <nav
         id="mobile-bottom-bar"
         aria-label="Navegação rápida"
-        className="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-white border-t border-[#e6e4e8] pb-[max(env(safe-area-inset-bottom),0.25rem)]"
+        className="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-[#2a1215] border-t-2 border-[#2a1215] pb-[max(env(safe-area-inset-bottom),0.25rem)]"
       >
         <div className="grid grid-cols-5">
           {mobileTabs.map(({ id, icon: Icon }) => {
@@ -124,21 +124,31 @@ const MainLayout: React.FC = () => {
                 key={id}
                 onClick={() => setCurrentTab(id)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex flex-col items-center justify-center gap-0.5 h-14 text-[11px] ${
-                  active ? 'text-[#8b1538] font-medium' : 'text-stone-500'
+                className={`flex flex-col items-center justify-center gap-1 h-16 text-[11px] lowercase ${
+                  active ? 'text-[#2a1215] font-bold' : 'text-[#ffb3d1]'
                 }`}
               >
-                <Icon className="w-5 h-5" />
-                <span className="truncate max-w-full px-1">{TAB_LABELS[id].split(' ')[0]}</span>
+                <span
+                  className={`flex items-center justify-center w-11 h-7 rounded-full ${
+                    active ? 'bg-[#d9f45a] border-2 border-[#2a1215] shadow-[2px_2px_0_0_#ff2e88] -rotate-3' : ''
+                  }`}
+                >
+                  <Icon className={`w-5 h-5 ${active ? 'text-[#2a1215]' : ''}`} />
+                </span>
+                <span className={`truncate max-w-full px-1 ${active ? 'text-[#d9f45a]' : ''}`}>
+                  {TAB_LABELS[id].split(' ')[0]}
+                </span>
               </button>
             );
           })}
           <button
             onClick={() => setIsMobileNavOpen(true)}
-            className="flex flex-col items-center justify-center gap-0.5 h-14 text-[11px] text-stone-500"
+            className="flex flex-col items-center justify-center gap-1 h-16 text-[11px] text-[#ffb3d1]"
           >
-            <Menu className="w-5 h-5" />
-            <span>Mais</span>
+            <span className="flex items-center justify-center w-11 h-7">
+              <Menu className="w-5 h-5" />
+            </span>
+            <span>mais</span>
           </button>
         </div>
       </nav>

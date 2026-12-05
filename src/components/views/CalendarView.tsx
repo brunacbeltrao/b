@@ -9,8 +9,8 @@ import { GOOGLE_CONNECT_URL, createGoogleEvent, useGoogleEvents, useGoogleStatus
 
 /** Categories carry meaning, so they get a small, muted categorical palette (dots only). */
 const CATEGORIES: { key: EventCategory; label: string; dot: string }[] = [
-  { key: 'fdr', label: 'Faculdade', dot: 'bg-[#1c1a1e]' },
-  { key: 'lds', label: 'Liga', dot: 'bg-[#8b1538]' },
+  { key: 'fdr', label: 'Faculdade', dot: 'bg-[#2a1215]' },
+  { key: 'lds', label: 'Liga', dot: 'bg-[#c8102e]' },
   { key: 'estagio', label: 'Trabalho', dot: 'bg-emerald-600' },
   { key: 'pessoal', label: 'Pessoal', dot: 'bg-stone-400' },
   { key: 'descanso', label: 'Descanso', dot: 'bg-amber-500' },
@@ -74,7 +74,7 @@ const EventRow: React.FC<{ event: AgendaItem; onDelete: () => void; compact?: bo
         aria-hidden
       />
       <div className="min-w-0 flex-1 pr-5">
-        <div className={cx('text-[#1c1a1e] leading-snug', compact ? 'text-[13px] line-clamp-3' : 'text-sm font-medium')}>
+        <div className={cx('text-[#2a1215] leading-snug', compact ? 'text-[13px] line-clamp-3' : 'text-sm font-medium')}>
           {cleanTitle(event.title)}
         </div>
         <div className="text-xs text-stone-500 mt-0.5 space-y-0.5">
@@ -156,30 +156,30 @@ export const CalendarView: React.FC = () => {
         <div className="flex items-center gap-2">
           {mode === 'semana' && (
             <>
-              <div className="flex items-center rounded-md border border-[#e6e4e8] bg-white">
+              <div className="flex items-center rounded-md border border-[#2a1215] bg-white">
                 <button
                   onClick={() => setWeekOffset((w) => w - 1)}
                   aria-label="Semana anterior"
-                  className="h-9 w-9 flex items-center justify-center text-stone-600 hover:text-[#1c1a1e]"
+                  className="h-9 w-9 flex items-center justify-center text-stone-600 hover:text-[#2a1215]"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setWeekOffset(0)}
                   disabled={weekOffset === 0}
-                  className="h-9 px-2 text-sm border-x border-[#e6e4e8] text-[#1c1a1e] disabled:text-stone-400"
+                  className="h-9 px-2 text-sm border-x border-[#2a1215] text-[#2a1215] disabled:text-stone-400"
                 >
                   Hoje
                 </button>
                 <button
                   onClick={() => setWeekOffset((w) => w + 1)}
                   aria-label="Próxima semana"
-                  className="h-9 w-9 flex items-center justify-center text-stone-600 hover:text-[#1c1a1e]"
+                  className="h-9 w-9 flex items-center justify-center text-stone-600 hover:text-[#2a1215]"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
-              <span className="text-sm font-medium text-[#1c1a1e] tabular-nums">
+              <span className="text-sm font-medium text-[#2a1215] tabular-nums">
                 {rangeLabel(week[0].fullDate, week[6].fullDate)}
               </span>
             </>
@@ -210,7 +210,7 @@ export const CalendarView: React.FC = () => {
               aria-pressed={on}
               className={cx(
                 'flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-[13px] transition-colors',
-                on ? 'bg-white border-[#e6e4e8] text-[#1c1a1e]' : 'border-transparent text-stone-400 line-through',
+                on ? 'bg-white border-[#2a1215] text-[#2a1215]' : 'border-transparent text-stone-400 line-through',
               )}
             >
               <span className={cx('w-1.5 h-1.5 rounded-full', on ? c.dot : 'bg-stone-300')} />
@@ -224,7 +224,7 @@ export const CalendarView: React.FC = () => {
             aria-pressed={showGoogle}
             className={cx(
               'flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-[13px] transition-colors',
-              showGoogle ? 'bg-white border-[#e6e4e8] text-[#1c1a1e]' : 'border-transparent text-stone-400 line-through',
+              showGoogle ? 'bg-white border-[#2a1215] text-[#2a1215]' : 'border-transparent text-stone-400 line-through',
             )}
           >
             <span className={cx('w-1.5 h-1.5 rounded-full ring-1 bg-white', showGoogle ? 'ring-stone-500' : 'ring-stone-300')} />
@@ -234,11 +234,11 @@ export const CalendarView: React.FC = () => {
       </div>
 
       {google?.configured && !google.connected && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg bg-white border border-[#e6e4e8] text-sm">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-lg bg-white border border-[#2a1215] text-sm">
           <span className="text-stone-700">Traga os eventos do seu Google Agenda para cá.</span>
           <a
             href={GOOGLE_CONNECT_URL}
-            className="h-8 px-3 inline-flex items-center rounded-md bg-[#8b1538] hover:bg-[#6f0f2c] text-white text-[13px] font-medium"
+            className="h-8 px-3 inline-flex items-center rounded-md bg-[#c8102e] hover:bg-[#a00d25] text-white text-[13px] font-medium"
           >
             Conectar Google
           </a>
@@ -254,23 +254,23 @@ export const CalendarView: React.FC = () => {
       {mode === 'semana' ? (
         <>
           {/* Desktop: seven columns */}
-          <div className="hidden md:grid grid-cols-7 bg-white border border-[#e6e4e8] rounded-xl overflow-hidden divide-x divide-[#e6e4e8]">
+          <div className="hidden md:grid grid-cols-7 bg-white border border-[#2a1215] rounded-xl overflow-hidden divide-x divide-[#e8a6be]">
             {week.map((day) => {
               const dayEvents = visible.filter((e) => e.date === day.fullDate).sort(byTime);
               return (
-                <div key={day.fullDate} className={cx('min-h-[420px] flex flex-col', day.isToday && 'bg-[#fbf7f8]')}>
-                  <div className="px-3 pt-3 pb-2 border-b border-[#e6e4e8]">
+                <div key={day.fullDate} className={cx('min-h-[420px] flex flex-col', day.isToday && 'bg-[#fff8f0]')}>
+                  <div className="px-3 pt-3 pb-2 border-b border-[#2a1215]">
                     <div className="text-xs text-stone-500">{day.name}</div>
                     <div
                       className={cx(
                         'mt-0.5 inline-flex items-center justify-center min-w-7 h-7 -ml-1 px-1 rounded-full text-sm font-semibold tabular-nums',
-                        day.isToday ? 'bg-[#8b1538] text-white' : 'text-[#1c1a1e]',
+                        day.isToday ? 'bg-[#c8102e] text-white' : 'text-[#2a1215]',
                       )}
                     >
                       {Number(day.display.split('/')[0])}
                     </div>
                   </div>
-                  <div className="px-3 py-1 flex-1 divide-y divide-[#e6e4e8]">
+                  <div className="px-3 py-1 flex-1 divide-y divide-[#e8a6be]">
                     {dayEvents.map((ev) => (
                       <EventRow key={ev.id} event={ev} compact onDelete={() => confirmDelete(ev)} />
                     ))}
@@ -281,19 +281,19 @@ export const CalendarView: React.FC = () => {
           </div>
 
           {/* Mobile: one list, every day of the week */}
-          <div className="md:hidden bg-white border border-[#e6e4e8] rounded-xl divide-y divide-[#e6e4e8]">
+          <div className="md:hidden bg-white border border-[#2a1215] rounded-xl divide-y divide-[#e8a6be]">
             {week.map((day) => {
               const dayEvents = visible.filter((e) => e.date === day.fullDate).sort(byTime);
               return (
                 <div key={day.fullDate} className="px-4 py-3">
-                  <div className={cx('text-sm font-medium', day.isToday ? 'text-[#8b1538]' : 'text-[#1c1a1e]')}>
+                  <div className={cx('text-sm font-medium', day.isToday ? 'text-[#c8102e]' : 'text-[#2a1215]')}>
                     {day.name}, {Number(day.display.split('/')[0])}
                     {day.isToday && <span className="ml-1.5 text-xs font-normal text-stone-500">hoje</span>}
                   </div>
                   {dayEvents.length === 0 ? (
                     <div className="text-[13px] text-stone-400 mt-0.5">Livre</div>
                   ) : (
-                    <div className="divide-y divide-[#e6e4e8]">
+                    <div className="divide-y divide-[#e8a6be]">
                       {dayEvents.map((ev) => (
                         <EventRow key={ev.id} event={ev} onDelete={() => confirmDelete(ev)} />
                       ))}
@@ -309,13 +309,13 @@ export const CalendarView: React.FC = () => {
           {upcomingByDay.length === 0 ? (
             <EmptyState>Nenhum compromisso daqui para frente.</EmptyState>
           ) : (
-            <div className="divide-y divide-[#e6e4e8]">
+            <div className="divide-y divide-[#e8a6be]">
               {upcomingByDay.map(([date, items]) => (
                 <div key={date} className="py-3 sm:grid sm:grid-cols-[180px_1fr] sm:gap-4">
-                  <div className={cx('text-sm font-medium pt-2.5', date === today ? 'text-[#8b1538]' : 'text-[#1c1a1e]')}>
+                  <div className={cx('text-sm font-medium pt-2.5', date === today ? 'text-[#c8102e]' : 'text-[#2a1215]')}>
                     {longDay(date)}
                   </div>
-                  <div className="divide-y divide-[#e6e4e8]">
+                  <div className="divide-y divide-[#e8a6be]">
                     {items.map((ev) => (
                       <EventRow key={ev.id} event={ev} onDelete={() => confirmDelete(ev)} />
                     ))}
@@ -441,7 +441,7 @@ const NewEventModal: React.FC<{
               type="checkbox"
               checked={toGoogle}
               onChange={(e) => setToGoogle(e.target.checked)}
-              className="mt-0.5 accent-[#8b1538]"
+              className="mt-0.5 accent-[#ff2e88]"
             />
             <span>
               Salvar no Google Agenda

@@ -16,7 +16,7 @@ const DIAS = [
 ];
 
 const campo =
-  'w-full h-9 px-3 rounded-md border border-[#e6e4e8] bg-white text-sm text-[#1c1a1e] focus:outline-none focus:border-[#8b1538]';
+  'w-full h-9 px-3 rounded-md border border-[#2a1215] bg-white text-sm text-[#2a1215] focus:outline-none focus:border-[#ff2e88]';
 const rotulo = 'block text-[13px] font-medium text-stone-700 mb-1';
 
 type Rascunho = Omit<HorarioAula, 'id'> & { id?: string };
@@ -148,7 +148,7 @@ export const HorariosModal: React.FC<{ aberto: boolean; aoFechar: () => void }> 
                       setRascunho(null);
                     }
                   }}
-                  className="h-9 px-3 rounded-md border border-[#ead3da] text-sm text-[#8b1538] hover:bg-[#f7ecef]"
+                  className="h-9 px-3 rounded-md border border-[#e8a6be] text-sm text-[#c8102e] hover:bg-[#ffb3d1]"
                 >
                   Remover
                 </button>
@@ -165,7 +165,7 @@ export const HorariosModal: React.FC<{ aberto: boolean; aoFechar: () => void }> 
               <button
                 type="submit"
                 disabled={!rascunho.codigo}
-                className="h-9 px-3.5 rounded-md bg-[#8b1538] hover:bg-[#6f0f2c] text-white text-sm font-medium disabled:opacity-50"
+                className="h-9 px-3.5 rounded-md bg-[#c8102e] hover:bg-[#a00d25] text-white text-sm font-medium disabled:opacity-50"
               >
                 Salvar
               </button>
@@ -177,7 +177,7 @@ export const HorariosModal: React.FC<{ aberto: boolean; aoFechar: () => void }> 
           <p className="text-[13px] text-stone-600">
             Toque numa aula para mudar o dia, o horário ou a sala. As faltas e a presença continuam ligadas à disciplina.
           </p>
-          <ul className="divide-y divide-[#e6e4e8] border-y border-[#e6e4e8]">
+          <ul className="divide-y divide-[#e8a6be] border-y border-[#2a1215]">
             {DIAS.map(({ dia, nome }) => {
               const doDia = horarios
                 .filter((h) => h.diaSemana === dia)
@@ -185,7 +185,7 @@ export const HorariosModal: React.FC<{ aberto: boolean; aoFechar: () => void }> 
               if (doDia.length === 0 && (dia === 0 || dia === 6)) return null;
               return (
                 <li key={dia} className="py-2.5 sm:grid sm:grid-cols-[90px_1fr] sm:gap-3">
-                  <div className="text-sm font-medium text-[#1c1a1e] pt-1.5">{nome}</div>
+                  <div className="text-sm font-medium text-[#2a1215] pt-1.5">{nome}</div>
                   <div>
                     {doDia.length === 0 && <div className="text-[13px] text-stone-400 py-1.5">Sem aula</div>}
                     {doDia.map((h) => (
@@ -198,7 +198,7 @@ export const HorariosModal: React.FC<{ aberto: boolean; aoFechar: () => void }> 
                           {h.horarioInicio}–{h.horarioFim}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block text-sm text-[#1c1a1e] truncate">{nomeDe(h.codigo)}</span>
+                          <span className="block text-sm text-[#2a1215] truncate">{nomeDe(h.codigo)}</span>
                           {h.sala && <span className="block text-xs text-stone-500 truncate">{h.sala}</span>}
                         </span>
                         <Pencil className="w-3.5 h-3.5 text-stone-400 sm:opacity-0 sm:group-hover:opacity-100" />
@@ -216,7 +216,7 @@ export const HorariosModal: React.FC<{ aberto: boolean; aoFechar: () => void }> 
                   if (window.confirm('Apagar todos os horários? Você pode cadastrar de novo depois.'))
                     horarios.forEach((h) => store.removerHorarioAula(h.id));
                 }}
-                className="h-9 px-3 rounded-md text-sm text-stone-500 hover:text-[#8b1538] hover:bg-stone-100 inline-flex items-center gap-1.5"
+                className="h-9 px-3 rounded-md text-sm text-stone-500 hover:text-[#c8102e] hover:bg-stone-100 inline-flex items-center gap-1.5"
               >
                 <Trash2 className="w-4 h-4" />
                 Apagar todos
@@ -226,7 +226,7 @@ export const HorariosModal: React.FC<{ aberto: boolean; aoFechar: () => void }> 
             )}
             <button
               onClick={() => setRascunho(novo())}
-              className="h-9 px-3.5 rounded-md bg-[#8b1538] hover:bg-[#6f0f2c] text-white text-sm font-medium inline-flex items-center gap-1.5"
+              className="h-9 px-3.5 rounded-md bg-[#c8102e] hover:bg-[#a00d25] text-white text-sm font-medium inline-flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               Nova aula

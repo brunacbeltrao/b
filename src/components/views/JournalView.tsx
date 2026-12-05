@@ -144,7 +144,7 @@ const Diary: React.FC = () => {
                     aria-pressed={draft.mood === m.value}
                     className={cx(
                       'h-8 px-3 rounded-full border text-[13px]',
-                      draft.mood === m.value ? 'border-[#ead3da] bg-[#f7ecef] text-[#6f0f2c] font-medium' : 'border-[#e6e4e8] text-stone-600 hover:border-stone-300',
+                      draft.mood === m.value ? 'border-[#e8a6be] bg-[#ffb3d1] text-[#8a0b20] font-medium' : 'border-[#2a1215] text-stone-600 hover:border-stone-300',
                     )}
                   >
                     {m.label}
@@ -165,7 +165,7 @@ const Diary: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setPromptShift((s) => s + 1)}
-                    className="flex items-center gap-1 text-xs text-stone-500 hover:text-[#8b1538] shrink-0"
+                    className="flex items-center gap-1 text-xs text-stone-500 hover:text-[#c8102e] shrink-0"
                   >
                     <RefreshCw className="w-3 h-3" />
                     Outra pergunta
@@ -189,12 +189,12 @@ const Diary: React.FC = () => {
         {past.length === 0 ? (
           <p className="text-sm text-stone-500">Os dias que você registrar aparecem aqui.</p>
         ) : (
-          <ul className="divide-y divide-[#e6e4e8] -mt-2">
+          <ul className="divide-y divide-[#e8a6be] -mt-2">
             {past.slice(0, 30).map((e) => (
               <li key={e.id}>
                 <button onClick={() => setDay(e.date)} className="w-full text-left py-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-medium text-[#1c1a1e]">{longDay(e.date)}</span>
+                    <span className="text-sm font-medium text-[#2a1215]">{longDay(e.date)}</span>
                     {e.mood && <span className="text-xs text-stone-500">{MOODS.find((m) => m.value === e.mood)?.label}</span>}
                   </div>
                   {(e.text || e.answer) && <p className="text-[13px] text-stone-600 line-clamp-2 mt-0.5">{e.text || e.answer}</p>}
@@ -245,11 +245,11 @@ const Decisions: React.FC = () => {
 
       {toReview.length > 0 && (
         <Panel title="Hora de revisar" meta={toReview.length} className="mb-5" bodyClassName="!pt-0">
-          <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+          <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
             {toReview.map((d) => (
               <li key={d.id}>
                 <button onClick={() => setEditing(d)} className="w-full flex items-center justify-between gap-3 py-2.5 text-left">
-                  <span className="text-sm font-medium text-[#1c1a1e] truncate">{d.title}</span>
+                  <span className="text-sm font-medium text-[#2a1215] truncate">{d.title}</span>
                   <span className="text-xs text-stone-500 shrink-0">decidido em {shortDate(d.date)}</span>
                 </button>
               </li>
@@ -266,14 +266,14 @@ const Decisions: React.FC = () => {
         ) : sorted.length === 0 ? (
           <EmptyState>Nenhuma decisão registrada. Comece pela próxima escolha de estágio, projeto ou abordagem.</EmptyState>
         ) : (
-          <ul className="divide-y divide-[#e6e4e8]">
+          <ul className="divide-y divide-[#e8a6be]">
             {sorted.map((d) => (
               <li key={d.id}>
                 <button onClick={() => setEditing(d)} className="w-full text-left py-3 sm:grid sm:grid-cols-[120px_1fr] sm:gap-4">
                   <div className="text-xs text-stone-500 pt-0.5">{shortDate(d.date)}</div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-medium text-[#1c1a1e]">{d.title}</span>
+                      <span className="text-sm font-medium text-[#2a1215]">{d.title}</span>
                       {d.verdict && (
                         <Tag tone={d.verdict === 'acertei' ? 'success' : d.verdict === 'errei' ? 'brand' : 'neutral'}>
                           {d.verdict === 'acertei' ? 'acertei' : d.verdict === 'errei' ? 'errei' : 'em parte'}
@@ -373,7 +373,7 @@ const DecisionModal: React.FC<{
           </div>
         </div>
         {(reviewing || draft.outcome || draft.verdict) && (
-          <div className="space-y-3 pt-3 border-t border-[#e6e4e8]">
+          <div className="space-y-3 pt-3 border-t border-[#2a1215]">
             <div className="text-[13px] font-medium text-stone-700">Revisão</div>
             {area('outcome', 'O que aconteceu de fato', 'Compare com o que você esperava', 3)}
             <div>

@@ -92,7 +92,7 @@ const LivingCv: React.FC = () => {
               aria-pressed={typeFilter === t.id}
               className={cx(
                 'h-7 px-2.5 rounded-full border text-[13px]',
-                typeFilter === t.id ? 'border-[#ead3da] bg-[#f7ecef] text-[#6f0f2c]' : 'border-[#e6e4e8] bg-white text-stone-600',
+                typeFilter === t.id ? 'border-[#e8a6be] bg-[#ffb3d1] text-[#8a0b20]' : 'border-[#2a1215] bg-white text-stone-600',
               )}
             >
               {t.label}
@@ -109,15 +109,15 @@ const LivingCv: React.FC = () => {
         ) : visible.length === 0 ? (
           <EmptyState>Nada registrado ainda. Comece pelo que você faz hoje, como a diretoria no Bevilaqua ou a Liga.</EmptyState>
         ) : (
-          <ul className="divide-y divide-[#e6e4e8]">
+          <ul className="divide-y divide-[#e8a6be]">
             {visible.map((e) => (
               <li key={e.id}>
                 <button onClick={() => setEditing(e)} className="w-full text-left py-3 sm:grid sm:grid-cols-[150px_1fr] sm:gap-4">
                   <div className="text-xs text-stone-500 pt-0.5 tabular-nums">{period(e, 'pt')}</div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-medium text-[#1c1a1e]">{e.title}</span>
-                      {e.featured && <Star className="w-3.5 h-3.5 text-[#8b1538] fill-[#8b1538]" aria-label="Destaque" />}
+                      <span className="text-sm font-medium text-[#2a1215]">{e.title}</span>
+                      {e.featured && <Star className="w-3.5 h-3.5 text-[#c8102e] fill-[#c8102e]" aria-label="Destaque" />}
                       <Tag>{typeOf(e.type).label}</Tag>
                       {!e.titleEn && <span className="text-xs text-stone-400">sem versão em inglês</span>}
                     </div>
@@ -247,18 +247,18 @@ const CvEntryModal: React.FC<{
           <Input id="cv-link" type="url" value={draft.link || ''} onChange={(e) => set({ link: e.target.value || undefined })} placeholder="https://" />
         </div>
         <label className="flex items-center gap-2 text-sm text-stone-700">
-          <input type="checkbox" checked={!!draft.featured} onChange={(e) => set({ featured: e.target.checked })} className="accent-[#8b1538]" />
+          <input type="checkbox" checked={!!draft.featured} onChange={(e) => set({ featured: e.target.checked })} className="accent-[#ff2e88]" />
           Destaque (aparece primeiro nos resumos)
         </label>
         {showEn ? (
-          <div className="space-y-3 pt-3 border-t border-[#e6e4e8]">
+          <div className="space-y-3 pt-3 border-t border-[#2a1215]">
             <div className="text-[13px] font-medium text-stone-700">Versão em inglês</div>
             <Input value={draft.titleEn || ''} onChange={(e) => set({ titleEn: e.target.value || undefined })} placeholder="Title" aria-label="Título em inglês" />
             <Textarea rows={2} value={draft.descriptionEn || ''} onChange={(e) => set({ descriptionEn: e.target.value || undefined })} placeholder="What you did" aria-label="Descrição em inglês" />
             <Textarea rows={2} value={draft.resultsEn || ''} onChange={(e) => set({ resultsEn: e.target.value || undefined })} placeholder="Results, one per line" aria-label="Resultados em inglês" />
           </div>
         ) : (
-          <button type="button" onClick={() => setShowEn(true)} className="text-[13px] font-medium text-[#8b1538] hover:text-[#6f0f2c]">
+          <button type="button" onClick={() => setShowEn(true)} className="text-[13px] font-medium text-[#c8102e] hover:text-[#8a0b20]">
             + Adicionar versão em inglês
           </button>
         )}
@@ -414,7 +414,7 @@ const SkillsMap: React.FC = () => {
           <ul className="space-y-2">
             {goalsThisQuarter.map((c) => (
               <li key={c.id} className="text-sm">
-                <span className="font-medium text-[#1c1a1e]">{c.name}:</span> <span className="text-stone-700">{c.goal}</span>
+                <span className="font-medium text-[#2a1215]">{c.name}:</span> <span className="text-stone-700">{c.goal}</span>
               </li>
             ))}
           </ul>
@@ -439,19 +439,19 @@ const SkillsMap: React.FC = () => {
                 {list.length === 0 ? (
                   <p className="text-[13px] text-stone-400 py-2">Nada aqui ainda.</p>
                 ) : (
-                  <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+                  <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
                     {list.map((c) => {
                       const evidence = (c.evidence || '').split('\n').filter((l) => l.trim());
                       return (
                         <li key={c.id}>
                           <button onClick={() => setEditing(c)} className="w-full text-left py-2.5">
-                            <div className="text-sm font-medium text-[#1c1a1e]">{c.name}</div>
+                            <div className="text-sm font-medium text-[#2a1215]">{c.name}</div>
                             <div className="text-xs text-stone-500 mt-0.5">
                               {[c.area, evidence.length ? `${evidence.length} ${evidence.length === 1 ? 'prova' : 'provas'}` : 'sem provas ainda']
                                 .filter(Boolean)
                                 .join(' · ')}
                             </div>
-                            {c.goal && c.quarter === quarter && <div className="text-xs text-[#8b1538] mt-1">Meta: {c.goal}</div>}
+                            {c.goal && c.quarter === quarter && <div className="text-xs text-[#c8102e] mt-1">Meta: {c.goal}</div>}
                           </button>
                         </li>
                       );

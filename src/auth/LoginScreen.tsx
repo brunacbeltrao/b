@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BrandBIcon } from '../components/BrandB';
-import { Button, Input, Label } from '../components/ui';
+import { Button, Input } from '../components/ui';
 import { enterDemo, login } from './session';
 
 const MESSAGES = {
@@ -9,6 +9,7 @@ const MESSAGES = {
   offline: 'Sem conexão com o servidor. Verifique a internet.',
 };
 
+/** Capa em rosa choque: o ano gigante, o login colado por cima como bilhete. */
 export const LoginScreen: React.FC<{ onSuccess: () => void }> = ({ onSuccess }) => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -26,48 +27,81 @@ export const LoginScreen: React.FC<{ onSuccess: () => void }> = ({ onSuccess }) 
   };
 
   return (
-    <div className="min-h-[100dvh] flex items-center justify-center bg-[#f6f5f7] px-4">
-      <form onSubmit={submit} className="w-full max-w-sm bg-white border border-[#e6e4e8] rounded-xl p-6 space-y-5">
-        <div className="flex items-center gap-2.5">
-          <BrandBIcon size="md" />
-          <div className="leading-tight">
-            <div className="text-[15px] font-semibold text-[#1c1a1e]">Bruna OS</div>
-            <div className="text-xs text-stone-500">Entre para ver seus dados</div>
+    <div className="relative min-h-[100dvh] overflow-hidden bg-[#ff2e88] text-[#2a1215] flex flex-col">
+      <div aria-hidden="true" className="checker h-6 border-b-2 border-[#2a1215] shrink-0" />
+
+      {/* o ano gigante sangrando pela borda */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -right-6 sm:right-4 bottom-[-0.12em] font-extrabold leading-[0.8] tracking-[-0.06em] text-[38vw] sm:text-[24rem] text-[#2a1215]"
+      >
+        26
+      </div>
+      <span
+        aria-hidden="true"
+        className="twinkle absolute top-16 right-10 sm:right-24 text-5xl text-[#d9f45a] [text-shadow:2px_2px_0_#2a1215]"
+      >
+        ✦
+      </span>
+      <span aria-hidden="true" className="twinkle absolute top-40 left-8 text-3xl text-[#fff8f0] [animation-delay:0.8s]">
+        ✦
+      </span>
+
+      <div className="relative flex-1 flex flex-col justify-center px-6 sm:px-12 py-10 max-w-6xl w-full mx-auto">
+        <div className="mb-8">
+          <span className="sticker sticker--paper -rotate-3">✦ edição 2026</span>
+          <h1 className="mt-5 font-extrabold tracking-[-0.05em] leading-[0.85] text-[64px] sm:text-[112px]">bruna os</h1>
+          <p className="font-display text-[28px] sm:text-[40px] leading-tight mt-2">o ano inteiro, num lugar só.</p>
+        </div>
+
+        <form
+          onSubmit={submit}
+          className="relative w-full max-w-sm bg-[#fff8f0] border-2 border-[#2a1215] shadow-[8px_8px_0_0_#2a1215] p-6 pt-7 space-y-5 rotate-1"
+        >
+          <span aria-hidden="true" className="tape -top-3 left-1/2 -ml-[42px] -rotate-3" />
+          <div className="flex items-center gap-3">
+            <BrandBIcon size="md" />
+            <div className="leading-tight">
+              <div className="font-hand text-[24px] -rotate-1">entra aí, bru</div>
+              <div className="zine-label text-[#6b3a44]">área restrita</div>
+            </div>
           </div>
-        </div>
-        <div>
-          <Label htmlFor="login-password">Senha</Label>
-          <Input
-            id="login-password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoFocus
-          />
-          {error && (
-            <p className="mt-2 text-[13px] text-[#8b1538]" role="alert">
-              {error}
-            </p>
-          )}
-        </div>
-        <Button type="submit" variant="primary" className="w-full" disabled={busy || !password.trim()}>
-          {busy ? 'Entrando…' : 'Entrar'}
-        </Button>
-        <div className="pt-4 border-t border-[#e6e4e8] text-center">
-          <button
-            type="button"
-            onClick={() => {
-              enterDemo();
-              onSuccess();
-            }}
-            className="text-sm font-medium text-[#8b1538] hover:underline"
-          >
-            Ver demonstração
-          </button>
-          <p className="mt-1 text-xs text-stone-500">Explore o app com dados de exemplo, sem senha.</p>
-        </div>
-      </form>
+          <div>
+            <label htmlFor="login-password" className="block zine-label text-[#6b3a44] mb-1.5">
+              senha
+            </label>
+            <Input
+              id="login-password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoFocus
+            />
+            {error && (
+              <p className="mt-2 text-[13px] font-semibold text-[#c8102e]" role="alert">
+                {error}
+              </p>
+            )}
+          </div>
+          <Button type="submit" variant="primary" className="w-full" disabled={busy || !password.trim()}>
+            {busy ? 'entrando…' : 'entrar'}
+          </Button>
+          <div className="pt-4 border-t-2 border-dashed border-[#e8a6be] text-center">
+            <button
+              type="button"
+              onClick={() => {
+                enterDemo();
+                onSuccess();
+              }}
+              className="sticker -rotate-2 hover:rotate-0 transition-transform !text-[12px] !py-1.5"
+            >
+              ver demonstração ✦
+            </button>
+            <p className="mt-3 text-xs text-[#6b3a44]">Explore o app com dados de exemplo, sem senha.</p>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
