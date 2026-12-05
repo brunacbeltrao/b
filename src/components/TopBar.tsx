@@ -8,6 +8,7 @@ import { TAB_LABELS } from './Sidebar';
 const SUBTITLES: Partial<Record<string, string>> = {
   fdr: '5º período noturno · Perfil 0807',
   lds: 'Grupo de estudos · Ciclo 2026.2',
+  metas: 'desenvolvimento pessoal · ano novo, eu nova',
 };
 
 /** Id of the "add priority" field on the Hoje page */

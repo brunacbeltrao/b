@@ -18,6 +18,8 @@ import { WeeklyReviewView } from './components/views/WeeklyReviewView';
 import { CareerView } from './components/views/CareerView';
 import { JournalView } from './components/views/JournalView';
 import { VaultView } from './components/views/VaultView';
+import { GrowthView } from './components/views/GrowthView';
+import { WishlistView } from './components/views/WishlistView';
 
 /** Message shown once after returning from Google's consent screen (?google=conectado|erro). */
 const GoogleReturnNotice: React.FC = () => {
@@ -76,6 +78,10 @@ const MainLayout: React.FC = () => {
         return <JournalView />;
       case 'documentos':
         return <VaultView />;
+      case 'metas':
+        return <GrowthView />;
+      case 'desejos':
+        return <WishlistView />;
       default:
         return <CockpitView key="cockpit-default" />;
     }

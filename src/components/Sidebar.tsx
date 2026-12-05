@@ -12,6 +12,8 @@ import {
   Briefcase,
   NotebookPen,
   FolderLock,
+  Target,
+  Gift,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -45,6 +47,8 @@ export const TAB_LABELS: Record<NavigationTab, string> = {
   carreira: 'Carreira',
   diario: 'Diário',
   documentos: 'Documentos',
+  metas: 'Metas 2027',
+  desejos: 'Wishlist',
 };
 
 export const Sidebar: React.FC = () => {
@@ -61,6 +65,7 @@ export const Sidebar: React.FC = () => {
         { id: 'cockpit', label: TAB_LABELS.cockpit, icon: Sun, count: pendingPrioritiesCount },
         { id: 'calendario', label: TAB_LABELS.calendario, icon: CalendarDays, count: todayEventsCount },
         { id: 'revisao', label: TAB_LABELS.revisao, icon: ListChecks },
+        { id: 'metas', label: TAB_LABELS.metas, icon: Target },
       ],
     },
     {
@@ -76,6 +81,7 @@ export const Sidebar: React.FC = () => {
       title: 'Vida',
       items: [
         { id: 'financeiro', label: TAB_LABELS.financeiro, icon: Wallet },
+        { id: 'desejos', label: TAB_LABELS.desejos, icon: Gift },
         { id: 'rotina', label: TAB_LABELS.rotina, icon: HeartPulse },
         { id: 'saude', label: TAB_LABELS.saude, icon: Stethoscope },
         { id: 'diario', label: TAB_LABELS.diario, icon: NotebookPen },
