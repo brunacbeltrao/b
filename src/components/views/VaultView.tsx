@@ -74,13 +74,13 @@ const VaultLock: React.FC<{ onUnlock: () => void }> = ({ onUnlock }) => {
           }}
           className="space-y-4 text-center"
         >
-          <Lock className="w-6 h-6 mx-auto text-[#8b1538]" />
+          <Lock className="w-6 h-6 mx-auto text-[#c8102e]" />
           <div>
-            <h2 className="text-[15px] font-semibold text-[#1c1a1e]">Cofre de documentos</h2>
+            <h2 className="text-[15px] font-semibold text-[#2a1215]">Cofre de documentos</h2>
             <p className="text-[13px] text-stone-600 mt-1">Digite a senha do app de novo. O cofre fica aberto por 15 minutos.</p>
           </div>
           <Input type="password" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} aria-label="Senha" />
-          {error && <p className="text-[13px] text-[#8b1538]">{error}</p>}
+          {error && <p className="text-[13px] text-[#c8102e]">{error}</p>}
           <Button type="submit" variant="primary" disabled={!password || busy} className="w-full">
             Abrir cofre
           </Button>
@@ -146,14 +146,14 @@ const VaultContents: React.FC<{ onLocked: () => void; onLock: () => void }> = ({
 
       {expiring.length > 0 && (
         <Panel title="Vencendo" meta={expiring.length} className="mb-5" bodyClassName="!pt-0">
-          <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+          <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
             {expiring.map((d) => {
               const days = daysUntil(d.expiresOn!, today);
               return (
                 <li key={d.id}>
                   <button onClick={() => setEditing(d)} className="w-full flex items-center justify-between gap-3 py-2.5 text-left">
-                    <span className="text-sm font-medium text-[#1c1a1e] truncate">{d.name}</span>
-                    <span className={cx('text-xs shrink-0', days < 0 ? 'text-[#8b1538] font-medium' : 'text-stone-500')}>
+                    <span className="text-sm font-medium text-[#2a1215] truncate">{d.name}</span>
+                    <span className={cx('text-xs shrink-0', days < 0 ? 'text-[#c8102e] font-medium' : 'text-stone-500')}>
                       {days < 0 ? `venceu em ${shortDate(d.expiresOn!)}` : days === 0 ? 'vence hoje' : `vence em ${days} dias`}
                     </span>
                   </button>
@@ -176,11 +176,11 @@ const VaultContents: React.FC<{ onLocked: () => void; onLock: () => void }> = ({
         <div className="space-y-5">
           {byCategory.map((g) => (
             <Panel key={g.category} title={g.category} meta={g.docs.length} bodyClassName="!pt-0">
-              <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+              <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
                 {g.docs.map((d) => (
                   <li key={d.id} className="flex items-center gap-3 py-2.5">
                     <button onClick={() => setEditing(d)} className="min-w-0 flex-1 text-left">
-                      <div className="text-sm font-medium text-[#1c1a1e] truncate">{d.name}</div>
+                      <div className="text-sm font-medium text-[#2a1215] truncate">{d.name}</div>
                       <div className="text-xs text-stone-500 truncate mt-0.5">
                         {[d.issuer, d.date && `emitido ${shortDate(d.date)}`, d.expiresOn && `válido até ${shortDate(d.expiresOn)}`]
                           .filter(Boolean)
@@ -192,7 +192,7 @@ const VaultContents: React.FC<{ onLocked: () => void; onLock: () => void }> = ({
                         href={`/api/files/${d.fileId}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#e6e4e8] text-[13px] text-stone-700 hover:border-stone-300"
+                        className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#2a1215] text-[13px] text-stone-700 hover:border-stone-300"
                       >
                         <FileText className="w-4 h-4" />
                         Abrir
@@ -309,7 +309,7 @@ const DocumentModal: React.FC<{
           <Label>Arquivo</Label>
           {draft.fileId ? (
             <div className="flex items-center gap-2 text-sm">
-              <a href={`/api/files/${draft.fileId}`} target="_blank" rel="noreferrer" className="text-[#8b1538] hover:underline truncate">
+              <a href={`/api/files/${draft.fileId}`} target="_blank" rel="noreferrer" className="text-[#c8102e] hover:underline truncate">
                 {draft.fileName || 'Arquivo anexado'}
               </a>
               <button type="button" onClick={() => set({ fileId: undefined, fileName: undefined })} aria-label="Remover arquivo" className="p-1 rounded text-stone-400 hover:text-stone-700">
@@ -336,7 +336,7 @@ const DocumentModal: React.FC<{
                   setUploading(false);
                 }
               }}
-              className="block w-full text-sm text-stone-600 file:mr-3 file:h-8 file:px-3 file:rounded-md file:border file:border-[#e6e4e8] file:bg-white file:text-sm file:text-[#1c1a1e]"
+              className="block w-full text-sm text-stone-600 file:mr-3 file:h-8 file:px-3 file:rounded-md file:border file:border-[#2a1215] file:bg-white file:text-sm file:text-[#2a1215]"
             />
           )}
           <p className="text-xs text-stone-500 mt-1">PDF ou foto, até 3 MB. Só abre com o cofre destrancado.</p>
@@ -346,7 +346,7 @@ const DocumentModal: React.FC<{
           <Textarea id="doc-notes" rows={2} value={draft.notes || ''} onChange={(e) => set({ notes: e.target.value || undefined })} placeholder="Onde pedir de novo, para que serve" />
         </div>
         {hasIdNumber && (
-          <p className="text-[13px] text-[#8b1538]">
+          <p className="text-[13px] text-[#c8102e]">
             Parece um número de CPF, RG ou passaporte. Por segurança, não escreva esses números aqui; o arquivo já basta.
           </p>
         )}

@@ -1,4 +1,5 @@
 // Client helpers for the server's generic records and private files API (see server/records.ts).
+import { isDemo } from '../auth/session';
 
 /** The document vault closed (it stays open for a few minutes after the password). */
 export class VaultLockedError extends Error {
@@ -12,7 +13,10 @@ export function newId(prefix: string) {
 }
 
 export async function json<T>(res: Response): Promise<T> {
-  if (res.status === 401) throw new Error('Sua sessão expirou. Entre de novo.');
+  if (res.status === 401) {
+    // Na demonstração o servidor não entrega dados guardados na nuvem
+    throw new Error(isDemo() ? 'Na demonstração, esta parte fica vazia: ela usa dados guardados na nuvem.' : 'Sua sessão expirou. Entre de novo.');
+  }
   if (res.status === 423) throw new VaultLockedError();
   if (!res.ok) throw new Error('Não foi possível falar com o servidor.');
   return res.json();

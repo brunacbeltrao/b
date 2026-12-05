@@ -122,7 +122,7 @@ export const SemestrePage: React.FC = () => {
               5º período • {matriculadas.length} disciplinas matriculadas (180h).
             </p>
           </div>
-          <div className="p-3 bg-white rounded-xl border border-[#e6e4e8] shadow-2xs flex items-center gap-3">
+          <div className="p-3 bg-white rounded-xl border border-[#2a1215] shadow-2xs flex items-center gap-3">
             <div>
               <span className="text-xs text-stone-400 block font-semibold">
                 Conteúdo Geral dos Guias
@@ -131,7 +131,7 @@ export const SemestrePage: React.FC = () => {
                 {progressoGeralSemestre.concluidos} / {progressoGeralSemestre.total} tópicos
               </span>
             </div>
-            <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-[#f6f5f7] text-stone-800 border border-[#e6e4e8]">
+            <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-[#ffe4ee] text-stone-800 border border-[#2a1215]">
               {progressoGeralSemestre.porcentagem}%
             </span>
           </div>
@@ -140,7 +140,7 @@ export const SemestrePage: React.FC = () => {
 
       {/* Próximas Avaliações Marcadas */}
       {proximasAvaliacoes.length > 0 && (
-        <div className="p-4 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-3">
+        <div className="p-4 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-3">
           <span className="text-xs font-medium text-stone-400 block flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-emerald-700" />
             <span>Próximas Avaliações do Semestre</span>
@@ -154,7 +154,7 @@ export const SemestrePage: React.FC = () => {
               return (
                 <div
                   key={av.id}
-                  className="p-3 rounded-xl border border-[#e6e4e8] bg-[#f6f5f7] flex items-center justify-between gap-3 text-xs"
+                  className="p-3 rounded-xl border border-[#2a1215] bg-[#ffe4ee] flex items-center justify-between gap-3 text-xs"
                 >
                   <div>
                     <span className="font-mono text-[10px] text-stone-400">
@@ -169,11 +169,11 @@ export const SemestrePage: React.FC = () => {
                     </p>
                   </div>
                   {av.nota != null ? (
-                    <span className="font-mono font-bold text-xs px-2 py-0.5 rounded-md bg-white text-stone-900 border border-[#e6e4e8]">
+                    <span className="font-mono font-bold text-xs px-2 py-0.5 rounded-md bg-white text-stone-900 border border-[#2a1215]">
                       {av.nota.toFixed(1)}
                     </span>
                   ) : (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded text-stone-400 bg-white border border-[#e6e4e8]">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded text-stone-400 bg-white border border-[#2a1215]">
                       Pendente
                     </span>
                   )}
@@ -200,10 +200,10 @@ export const SemestrePage: React.FC = () => {
           return (
             <div
               key={tentativa.id}
-              className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-4"
+              className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-4"
             >
               {/* Header da Disciplina */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e6e4e8]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#2a1215]">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-semibold text-stone-400">
@@ -230,7 +230,7 @@ export const SemestrePage: React.FC = () => {
 
               {/* Grid: Média Parcial, O que falta & Faltas */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-xl border border-[#e6e4e8] bg-[#f6f5f7] space-y-1">
+                <div className="p-3.5 rounded-xl border border-[#2a1215] bg-[#ffe4ee] space-y-1">
                   <span className="text-xs font-medium text-stone-400 block">Média Parcial</span>
                   <div className="flex items-baseline gap-2">
                     <span className="text-2xl font-light font-mono text-stone-900">
@@ -245,7 +245,7 @@ export const SemestrePage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-[#e6e4e8] bg-[#f6f5f7] space-y-1">
+                <div className="p-3.5 rounded-xl border border-[#2a1215] bg-[#ffe4ee] space-y-1">
                   <span className="text-xs font-medium text-stone-400 block">Meta Restante</span>
                   <div className="flex items-baseline gap-2">
                     {notaNecessaria.garantida ? (
@@ -275,7 +275,7 @@ export const SemestrePage: React.FC = () => {
                   )}
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-[#e6e4e8] bg-[#f6f5f7] space-y-1">
+                <div className="p-3.5 rounded-xl border border-[#2a1215] bg-[#ffe4ee] space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-stone-400">Faltas (Máx 25%)</span>
                     <Button
@@ -321,7 +321,7 @@ export const SemestrePage: React.FC = () => {
                     + Adicionar Avaliação
                   </Button>
                 </div>
-                <div className="divide-y divide-[#e6e4e8] border border-[#e6e4e8] rounded-xl bg-[#f6f5f7] overflow-hidden">
+                <div className="divide-y divide-[#e8a6be] border border-[#2a1215] rounded-xl bg-[#ffe4ee] overflow-hidden">
                   {avaliacoes.length === 0 ? (
                     <p className="text-xs text-stone-400 italic p-3 text-center">
                       Nenhuma avaliação cadastrada ainda.
@@ -348,7 +348,7 @@ export const SemestrePage: React.FC = () => {
                         <div className="flex items-center gap-3">
                           <span className="font-mono">
                             {av.nota != null ? (
-                              <span className="px-2 py-0.5 rounded-md bg-white text-stone-900 border border-[#e6e4e8] font-semibold">
+                              <span className="px-2 py-0.5 rounded-md bg-white text-stone-900 border border-[#2a1215] font-semibold">
                                 Nota {av.nota.toFixed(1)}
                               </span>
                             ) : (
@@ -414,7 +414,7 @@ export const SemestrePage: React.FC = () => {
               placeholder="Ex: 1ª Prova Teórica, Seminário..."
               value={formNomeAv}
               onChange={(e) => setFormNomeAv(e.target.value)}
-              className="w-full p-2.5 rounded-xl border border-[#e6e4e8] bg-white text-stone-800"
+              className="w-full p-2.5 rounded-xl border border-[#2a1215] bg-white text-stone-800"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -426,7 +426,7 @@ export const SemestrePage: React.FC = () => {
                 type="date"
                 value={formDataAv}
                 onChange={(e) => setFormDataAv(e.target.value)}
-                className="w-full p-2.5 rounded-xl border border-[#e6e4e8] bg-white text-stone-800 font-mono"
+                className="w-full p-2.5 rounded-xl border border-[#2a1215] bg-white text-stone-800 font-mono"
               />
             </div>
             <div>
@@ -439,7 +439,7 @@ export const SemestrePage: React.FC = () => {
                 step="0.1"
                 value={formPesoAv}
                 onChange={(e) => setFormPesoAv(e.target.value)}
-                className="w-full p-2.5 rounded-xl border border-[#e6e4e8] bg-white text-stone-800 font-mono"
+                className="w-full p-2.5 rounded-xl border border-[#2a1215] bg-white text-stone-800 font-mono"
               />
             </div>
           </div>
@@ -452,10 +452,10 @@ export const SemestrePage: React.FC = () => {
               placeholder="Ex: 8,5 (deixe vazio se pendente)"
               value={formNotaAv}
               onChange={(e) => setFormNotaAv(e.target.value)}
-              className="w-full p-2.5 rounded-xl border border-[#e6e4e8] bg-white text-stone-800 font-mono"
+              className="w-full p-2.5 rounded-xl border border-[#2a1215] bg-white text-stone-800 font-mono"
             />
           </div>
-          <div className="pt-3 border-t border-[#e6e4e8] flex justify-end gap-2">
+          <div className="pt-3 border-t border-[#2a1215] flex justify-end gap-2">
             <Button
               variant="soft"
               onClick={() => setModalAvaliacaoAberto(false)}
@@ -488,7 +488,7 @@ export const SemestrePage: React.FC = () => {
               required
               value={formDataFalta}
               onChange={(e) => setFormDataFalta(e.target.value)}
-              className="w-full p-2.5 rounded-xl border border-[#e6e4e8] bg-white text-stone-800 font-mono"
+              className="w-full p-2.5 rounded-xl border border-[#2a1215] bg-white text-stone-800 font-mono"
             />
           </div>
           <div>
@@ -500,10 +500,10 @@ export const SemestrePage: React.FC = () => {
               min="1"
               value={formQtdFalta}
               onChange={(e) => setFormQtdFalta(e.target.value)}
-              className="w-full p-2.5 rounded-xl border border-[#e6e4e8] bg-white text-stone-800 font-mono"
+              className="w-full p-2.5 rounded-xl border border-[#2a1215] bg-white text-stone-800 font-mono"
             />
           </div>
-          <div className="pt-3 border-t border-[#e6e4e8] flex justify-end gap-2">
+          <div className="pt-3 border-t border-[#2a1215] flex justify-end gap-2">
             <Button
               variant="soft"
               onClick={() => setModalFaltaAberto(false)}

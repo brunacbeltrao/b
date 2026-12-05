@@ -26,7 +26,7 @@ const BookRow: React.FC<{ book: BookItem }> = ({ book }) => {
     <li className="group py-3.5 first:pt-0 last:pb-0">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-medium text-[#1c1a1e] leading-snug">{book.title}</div>
+          <div className="text-sm font-medium text-[#2a1215] leading-snug">{book.title}</div>
           <div className="text-xs text-stone-500 mt-0.5">
             {book.author} · {book.category}
           </div>
@@ -57,24 +57,24 @@ const BookRow: React.FC<{ book: BookItem }> = ({ book }) => {
       {book.status !== 'na_fila' && (
         <div className="mt-2.5 flex items-center gap-3">
           <div className="flex-1 h-1.5 rounded-full bg-stone-100 overflow-hidden">
-            <div className="h-full rounded-full bg-[#8b1538]" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-[#c8102e]" style={{ width: `${pct}%` }} />
           </div>
           <span className="text-xs text-stone-500 tabular-nums whitespace-nowrap">
             {book.currentPage} de {book.totalPages} págs
           </span>
           {book.status === 'lendo' && (
-            <div className="flex items-center rounded-md border border-[#e6e4e8]">
+            <div className="flex items-center rounded-md border border-[#2a1215]">
               <button
                 onClick={() => step(-10)}
                 aria-label="Voltar 10 páginas"
-                className="h-7 w-7 flex items-center justify-center text-stone-500 hover:text-[#1c1a1e]"
+                className="h-7 w-7 flex items-center justify-center text-stone-500 hover:text-[#2a1215]"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => step(10)}
                 aria-label="Avançar 10 páginas"
-                className="h-7 px-2 border-l border-[#e6e4e8] text-xs text-stone-600 hover:text-[#1c1a1e] tabular-nums"
+                className="h-7 px-2 border-l border-[#2a1215] text-xs text-stone-600 hover:text-[#2a1215] tabular-nums"
               >
                 +10
               </button>
@@ -112,10 +112,10 @@ export const BooksView: React.FC = () => {
         aside={
           <div className="flex items-center gap-3">
             <span className="tabular-nums">
-              <span className="font-semibold text-[#1c1a1e]">{readCount}</span> de {YEAR_GOAL} livros lidos em 2026
+              <span className="font-semibold text-[#2a1215]">{readCount}</span> de {YEAR_GOAL} livros lidos em 2026
             </span>
             <div className="hidden sm:block w-28 h-1.5 rounded-full bg-stone-200 overflow-hidden">
-              <div className="h-full bg-[#8b1538] rounded-full" style={{ width: `${goalPct}%` }} />
+              <div className="h-full bg-[#c8102e] rounded-full" style={{ width: `${goalPct}%` }} />
             </div>
           </div>
         }
@@ -159,7 +159,7 @@ export const BooksView: React.FC = () => {
               {s.items.length === 0 ? (
                 <p className="text-sm text-stone-500">{query ? 'Nada encontrado.' : 'Nenhum livro aqui.'}</p>
               ) : (
-                <ul className="divide-y divide-[#e6e4e8]">
+                <ul className="divide-y divide-[#e8a6be]">
                   {s.items.map((b) => (
                     <BookRow key={b.id} book={b} />
                   ))}

@@ -69,7 +69,7 @@ const ConsultaRow: React.FC<{ c: Consulta; onEdit: () => void; onDelete: () => v
     </div>
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-medium text-[#1c1a1e]">{c.doctor || 'Sem nome'}</span>
+        <span className="text-sm font-medium text-[#2a1215]">{c.doctor || 'Sem nome'}</span>
         {c.status !== 'realizada' && <Tag tone={c.status === 'agendada' ? 'brand' : 'neutral'}>{STATUS_CONSULTA[c.status]}</Tag>}
       </div>
       <div className="text-xs text-stone-500 mt-0.5">{[c.specialty, c.clinic].filter(Boolean).join(' · ')}</div>
@@ -91,7 +91,7 @@ const RemedioRow: React.FC<{ r: Remedio; onEdit: () => void; onDelete: () => voi
   <li className="group flex gap-3 py-3 first:pt-0 last:pb-0">
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-medium text-[#1c1a1e]">{r.name}</span>
+        <span className="text-sm font-medium text-[#2a1215]">{r.name}</span>
         {r.controlled && <Tag>Controlado</Tag>}
         {typeof r.pillsRemaining === 'number' && r.active && r.pillsRemaining <= 7 && (
           <Tag tone="warning">Restam {r.pillsRemaining}</Tag>
@@ -120,7 +120,7 @@ const ExameRow: React.FC<{ e: Exame; onEdit: () => void; onDelete: () => void }>
     <div className="w-24 shrink-0 text-sm text-stone-500 tabular-nums">{formatDate(e.date)}</div>
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-medium text-[#1c1a1e]">{e.name}</span>
+        <span className="text-sm font-medium text-[#2a1215]">{e.name}</span>
         {e.interpretation ? (
           <Tag tone={e.interpretation === 'normal' ? 'success' : 'warning'}>{INTERPRETATION[e.interpretation]}</Tag>
         ) : (
@@ -129,7 +129,7 @@ const ExameRow: React.FC<{ e: Exame; onEdit: () => void; onDelete: () => void }>
       </div>
       <div className="text-xs text-stone-500 mt-0.5">{[e.lab, e.doctor && `pedido por ${e.doctor}`].filter(Boolean).join(' · ')}</div>
       {e.result && (
-        <p className="text-[13px] text-[#1c1a1e] mt-1">
+        <p className="text-[13px] text-[#2a1215] mt-1">
           {e.result}
           {e.reference && <span className="text-stone-500"> (referência: {e.reference})</span>}
         </p>
@@ -140,7 +140,7 @@ const ExameRow: React.FC<{ e: Exame; onEdit: () => void; onDelete: () => void }>
           href={`/api/files/${e.fileId}`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 mt-1.5 text-[13px] text-[#8b1538] hover:underline"
+          className="inline-flex items-center gap-1.5 mt-1.5 text-[13px] text-[#c8102e] hover:underline"
         >
           <FileText className="w-3.5 h-3.5" />
           {e.fileName || 'Ver resultado'}
@@ -218,7 +218,7 @@ export const HealthView: React.FC = () => {
       {error && (
         <Panel className="mb-5">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm text-[#8b1538]">{error}</p>
+            <p className="text-sm text-[#c8102e]">{error}</p>
             <Button size="sm" onClick={reload}>
               Tentar de novo
             </Button>
@@ -279,7 +279,7 @@ export const HealthView: React.FC = () => {
                 {emUso.length === 0 ? (
                   <p className="text-sm text-stone-500">Nenhum remédio em uso.</p>
                 ) : (
-                  <ul className="divide-y divide-[#e6e4e8]">
+                  <ul className="divide-y divide-[#e8a6be]">
                     {emUso.map((r) => (
                       <RemedioRow key={r.id} r={r} onEdit={() => edit(r)} onDelete={() => confirmDelete(r)} />
                     ))}
@@ -298,7 +298,7 @@ export const HealthView: React.FC = () => {
                 {proximas.length === 0 ? (
                   <p className="text-sm text-stone-500">Nenhuma consulta marcada.</p>
                 ) : (
-                  <ul className="divide-y divide-[#e6e4e8]">
+                  <ul className="divide-y divide-[#e8a6be]">
                     {proximas.map((c) => (
                       <ConsultaRow key={c.id} c={c} onEdit={() => edit(c)} onDelete={() => confirmDelete(c)} />
                     ))}
@@ -317,7 +317,7 @@ export const HealthView: React.FC = () => {
                 {pendentes.length === 0 ? (
                   <p className="text-sm text-stone-500">Nada pendente.</p>
                 ) : (
-                  <ul className="divide-y divide-[#e6e4e8]">
+                  <ul className="divide-y divide-[#e8a6be]">
                     {pendentes.map((e) => (
                       <ExameRow key={e.id} e={e} onEdit={() => edit(e)} onDelete={() => confirmDelete(e)} />
                     ))}
@@ -328,7 +328,7 @@ export const HealthView: React.FC = () => {
                 {consultas.filter((c) => c.status === 'realizada').length === 0 ? (
                   <p className="text-sm text-stone-500">Nenhuma consulta registrada ainda.</p>
                 ) : (
-                  <ul className="divide-y divide-[#e6e4e8]">
+                  <ul className="divide-y divide-[#e8a6be]">
                     {consultas
                       .filter((c) => c.status === 'realizada')
                       .slice(0, 4)
@@ -354,7 +354,7 @@ export const HealthView: React.FC = () => {
               {consultas.length === 0 ? (
                 <EmptyState>Registre aqui cada consulta: médico, o que foi dito e o que foi receitado.</EmptyState>
               ) : (
-                <ul className="divide-y divide-[#e6e4e8]">
+                <ul className="divide-y divide-[#e8a6be]">
                   {consultas.map((c) => (
                     <ConsultaRow key={c.id} c={c} onEdit={() => edit(c)} onDelete={() => confirmDelete(c)} />
                   ))}
@@ -377,7 +377,7 @@ export const HealthView: React.FC = () => {
                 {emUso.length === 0 ? (
                   <EmptyState>Nenhum remédio em uso.</EmptyState>
                 ) : (
-                  <ul className="divide-y divide-[#e6e4e8]">
+                  <ul className="divide-y divide-[#e8a6be]">
                     {emUso.map((r) => (
                       <RemedioRow key={r.id} r={r} onEdit={() => edit(r)} onDelete={() => confirmDelete(r)} />
                     ))}
@@ -388,7 +388,7 @@ export const HealthView: React.FC = () => {
                 {remedios.length === emUso.length ? (
                   <p className="text-sm text-stone-500">Os remédios que você parar de tomar aparecem aqui.</p>
                 ) : (
-                  <ul className="divide-y divide-[#e6e4e8]">
+                  <ul className="divide-y divide-[#e8a6be]">
                     {remedios
                       .filter((r) => !r.active)
                       .map((r) => (
@@ -413,7 +413,7 @@ export const HealthView: React.FC = () => {
               {exames.length === 0 ? (
                 <EmptyState>Guarde aqui pedidos e resultados, com o PDF do laboratório.</EmptyState>
               ) : (
-                <ul className="divide-y divide-[#e6e4e8]">
+                <ul className="divide-y divide-[#e8a6be]">
                   {exames.map((e) => (
                     <ExameRow key={e.id} e={e} onEdit={() => edit(e)} onDelete={() => confirmDelete(e)} />
                   ))}
@@ -591,9 +591,9 @@ const RecordModal: React.FC<{
                 />
               </div>
             </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#1c1a1e]">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#2a1215]">
               <label className="flex items-center gap-2">
-                <input type="checkbox" checked={r.active} onChange={(e) => set({ active: e.target.checked })} className="w-4 h-4 accent-[#8b1538]" />
+                <input type="checkbox" checked={r.active} onChange={(e) => set({ active: e.target.checked })} className="w-4 h-4 accent-[#ff2e88]" />
                 Estou tomando
               </label>
               <label className="flex items-center gap-2">
@@ -601,7 +601,7 @@ const RecordModal: React.FC<{
                   type="checkbox"
                   checked={!!r.controlled}
                   onChange={(e) => set({ controlled: e.target.checked })}
-                  className="w-4 h-4 accent-[#8b1538]"
+                  className="w-4 h-4 accent-[#ff2e88]"
                 />
                 Receita controlada
               </label>
@@ -679,7 +679,7 @@ const RecordModal: React.FC<{
               {r.fileId ? (
                 <div className="flex items-center gap-2 text-sm">
                   <FileText className="w-4 h-4 text-stone-500" />
-                  <a href={`/api/files/${r.fileId}`} target="_blank" rel="noreferrer" className="text-[#8b1538] hover:underline truncate">
+                  <a href={`/api/files/${r.fileId}`} target="_blank" rel="noreferrer" className="text-[#c8102e] hover:underline truncate">
                     {r.fileName || 'arquivo'}
                   </a>
                   <button
@@ -712,7 +712,7 @@ const RecordModal: React.FC<{
         )}
 
         {error && (
-          <p className="text-[13px] text-[#8b1538]" role="alert">
+          <p className="text-[13px] text-[#c8102e]" role="alert">
             {error}
           </p>
         )}

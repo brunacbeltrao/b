@@ -12,7 +12,7 @@ function Root() {
     boot().then(setState);
   }, []);
 
-  if (state === 'loading') return <div className="min-h-[100dvh] bg-[#f6f5f7]" aria-busy="true" />;
+  if (state === 'loading') return <div className="min-h-[100dvh] bg-[#ffe4ee]" aria-busy="true" />;
   if (state === 'login') return <LoginScreen onSuccess={() => setState('app')} />;
   return <App />;
 }

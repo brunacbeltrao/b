@@ -124,7 +124,7 @@ export const BillsSection: React.FC = () => {
           {google?.configured && !google.connected && (
             <a
               href={GOOGLE_CONNECT_URL}
-              className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-md bg-white border border-[#e6e4e8] hover:border-stone-300 text-sm font-medium text-[#1c1a1e]"
+              className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-md bg-white border border-[#2a1215] hover:border-stone-300 text-sm font-medium text-[#2a1215]"
             >
               <Mail className="w-4 h-4" />
               Conectar Gmail
@@ -174,7 +174,7 @@ export const BillsSection: React.FC = () => {
         <div className="space-y-5">
           {grouped.map((group) => (
             <Panel key={group.id} title={group.label} meta={group.items.length} bodyClassName="!pt-0">
-              <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+              <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
                 {group.items.map((bill) => (
                   <BillRow
                     key={bill.id}
@@ -240,19 +240,19 @@ const BillRow: React.FC<{ bill: Conta; today: string; onEdit: () => void; onPay:
     <li className="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 py-3">
       <button onClick={onEdit} className="min-w-0 flex-1 text-left">
         <div className="flex items-center gap-2">
-          <span className={cx('text-sm truncate', paid ? 'text-stone-500' : 'text-[#1c1a1e] font-medium')}>{bill.name}</span>
+          <span className={cx('text-sm truncate', paid ? 'text-stone-500' : 'text-[#2a1215] font-medium')}>{bill.name}</span>
           {bill.needsReview && <Tag tone="warning">Conferir</Tag>}
           {bill.recurrence === 'mensal' && <span className="text-xs text-stone-500 shrink-0">mensal</span>}
         </div>
         <div className="text-xs text-stone-500 truncate mt-0.5">
-          <span className={cx(late && 'text-[#8b1538] font-medium')}>
+          <span className={cx(late && 'text-[#c8102e] font-medium')}>
             {paid ? `Paga em ${bill.paidAt?.split('-').reverse().slice(0, 2).join('/')}` : dueLabel(bill.date, today)}
           </span>
           {[bill.issuer, bill.method && METHOD_LABEL[bill.method]].filter(Boolean).map((v) => ` · ${v}`)}
         </div>
       </button>
 
-      <span className={cx('text-sm tabular-nums shrink-0', paid ? 'text-stone-500' : 'text-[#1c1a1e] font-medium')}>
+      <span className={cx('text-sm tabular-nums shrink-0', paid ? 'text-stone-500' : 'text-[#2a1215] font-medium')}>
         {bill.amount ? BRL.format(bill.amount) : '—'}
       </span>
 
@@ -269,7 +269,7 @@ const BillRow: React.FC<{ bill: Conta; today: string; onEdit: () => void; onPay:
             rel="noreferrer"
             title={bill.fileName || 'Anexo'}
             aria-label="Abrir anexo"
-            className="h-8 w-8 inline-flex items-center justify-center rounded-md text-stone-500 hover:text-[#1c1a1e] hover:bg-stone-100"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-md text-stone-500 hover:text-[#2a1215] hover:bg-stone-100"
           >
             <Paperclip className="w-4 h-4" />
           </a>
@@ -281,7 +281,7 @@ const BillRow: React.FC<{ bill: Conta; today: string; onEdit: () => void; onPay:
             rel="noreferrer"
             title="Abrir e-mail"
             aria-label="Abrir e-mail no Gmail"
-            className="h-8 w-8 inline-flex items-center justify-center rounded-md text-stone-500 hover:text-[#1c1a1e] hover:bg-stone-100"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-md text-stone-500 hover:text-[#2a1215] hover:bg-stone-100"
           >
             <ExternalLink className="w-4 h-4" />
           </a>
@@ -396,7 +396,7 @@ const BillModal: React.FC<{
             type="checkbox"
             checked={draft.recurrence === 'mensal'}
             onChange={(e) => set({ recurrence: e.target.checked ? 'mensal' : undefined })}
-            className="accent-[#8b1538]"
+            className="accent-[#ff2e88]"
           />
           Repete todo mês (cria a próxima quando você pagar)
         </label>
@@ -404,7 +404,7 @@ const BillModal: React.FC<{
           <Label>Boleto ou fatura</Label>
           {draft.fileId ? (
             <div className="flex items-center gap-2 text-sm">
-              <a href={`/api/files/${draft.fileId}`} target="_blank" rel="noreferrer" className="text-[#8b1538] hover:underline truncate">
+              <a href={`/api/files/${draft.fileId}`} target="_blank" rel="noreferrer" className="text-[#c8102e] hover:underline truncate">
                 {draft.fileName || 'Arquivo anexado'}
               </a>
               <button type="button" onClick={() => set({ fileId: undefined, fileName: undefined })} aria-label="Remover anexo" className="p-1 rounded text-stone-400 hover:text-stone-700">
@@ -430,7 +430,7 @@ const BillModal: React.FC<{
                   setUploading(false);
                 }
               }}
-              className="block w-full text-sm text-stone-600 file:mr-3 file:h-8 file:px-3 file:rounded-md file:border file:border-[#e6e4e8] file:bg-white file:text-sm file:text-[#1c1a1e]"
+              className="block w-full text-sm text-stone-600 file:mr-3 file:h-8 file:px-3 file:rounded-md file:border file:border-[#2a1215] file:bg-white file:text-sm file:text-[#2a1215]"
             />
           )}
         </div>

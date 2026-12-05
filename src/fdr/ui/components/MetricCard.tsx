@@ -27,8 +27,8 @@ export const MetricCard: React.FC<MetricCardProps> = ({
     <div
       className={`relative bg-white text-stone-900 rounded-xl p-4 border ${
         destaque
-          ? 'border-[#ead3da]'
-          : 'border-[#e6e4e8]'
+          ? 'border-[#e8a6be]'
+          : 'border-[#2a1215]'
       }`}
     >
       <div className="flex items-start justify-between gap-2">
@@ -37,7 +37,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
             {sigla} • {rotulo}
           </span>
           <div className="mt-1.5 flex items-baseline gap-2">
-            <span className="text-2xl font-semibold tabular-nums text-[#1c1a1e]">
+            <span className="text-2xl font-semibold tabular-nums text-[#2a1215]">
               {valor}
             </span>
           </div>
@@ -58,10 +58,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         </button>
       </div>
       {aberto && (
-        <div className="mt-3 pt-3 border-t border-[#e6e4e8] text-xs text-stone-600 space-y-2">
+        <div className="mt-3 pt-3 border-t border-[#2a1215] text-xs text-stone-600 space-y-2">
           <p className="leading-relaxed">{explicacao}</p>
           {formula && (
-            <div className="p-2 rounded-lg bg-[#f6f5f7] text-[11px] font-mono text-stone-800 border border-[#e6e4e8]">
+            <div className="p-2 rounded-lg bg-[#ffe4ee] text-[11px] font-mono text-stone-800 border border-[#2a1215]">
               {formula}
             </div>
           )}

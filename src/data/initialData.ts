@@ -528,7 +528,7 @@ export const INITIAL_FDR_SUBJECTS: FDRSubject[] = [
     code: 'PG 520',
     professor: 'Prof. Dr. Leonardo Carneiro da Cunha',
     bookBase: 'Fredie Didier Jr. (Curso de Direito Processual Civil - JusPodivm)',
-    color: '#625d66',
+    color: '#6b3a44',
     syllabusTopics: [
       '1. Petição Inicial (Requisitos, Emenda, Indeferimento, Improcedência prima facie, Valor da causa, Pedido)',
       '2. Resposta do Réu (Contestação, Revelia, Exceções instrumentais/impedimento/suspeição, Reconvenção)',

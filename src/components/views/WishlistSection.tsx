@@ -73,7 +73,7 @@ export const WishlistSection: React.FC = () => {
   return (
     <div>
       <Panel className="mb-5" bodyClassName="!p-0">
-        <dl className="grid grid-cols-3 divide-x divide-[#e6e4e8]">
+        <dl className="grid grid-cols-3 divide-x divide-[#e8a6be]">
           {[
             { label: 'Livre este mês', value: money.free, hint: money.openBills ? `já descontando ${BRL.format(money.openBills)} em contas` : undefined },
             { label: 'Sobra média por mês', value: money.avgSurplus, hint: 'últimos 3 meses' },
@@ -81,7 +81,7 @@ export const WishlistSection: React.FC = () => {
           ].map((s) => (
             <div key={s.label} className="px-4 sm:px-5 py-4 min-w-0">
               <dt className="text-xs sm:text-[13px] text-stone-500">{s.label}</dt>
-              <dd className={cx('mt-1 text-base sm:text-xl font-semibold tabular-nums', s.value < 0 ? 'text-[#8b1538]' : 'text-[#1c1a1e]')}>
+              <dd className={cx('mt-1 text-base sm:text-xl font-semibold tabular-nums', s.value < 0 ? 'text-[#c8102e]' : 'text-[#2a1215]')}>
                 {BRL.format(s.value)}
               </dd>
               {s.hint && <div className="text-xs text-stone-500 mt-0.5 truncate">{s.hint}</div>}
@@ -116,14 +116,14 @@ export const WishlistSection: React.FC = () => {
             {wanted.length === 0 ? (
               <EmptyState>Anote o que você quer comprar e o preço. O app diz quando cabe no mês.</EmptyState>
             ) : (
-              <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+              <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
                 {wanted.map((d) => {
                   const v = verdict(d);
                   return (
                     <li key={d.id} className="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 py-3">
                       <button onClick={() => setEditing(d)} className="min-w-0 flex-1 text-left">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium text-[#1c1a1e] truncate">{d.name}</span>
+                          <span className="text-sm font-medium text-[#2a1215] truncate">{d.name}</span>
                           {d.priority === 'alta' && <Tag tone="brand">prioridade</Tag>}
                         </div>
                         {v && <div className={cx('text-xs mt-0.5', v.tone === 'success' ? 'text-emerald-700' : v.tone === 'warning' ? 'text-amber-800' : 'text-stone-500')}>{v.text}</div>}
@@ -140,7 +140,7 @@ export const WishlistSection: React.FC = () => {
                           target="_blank"
                           rel="noreferrer"
                           aria-label="Abrir link"
-                          className="h-8 w-8 inline-flex items-center justify-center rounded-md text-stone-500 hover:text-[#1c1a1e] hover:bg-stone-100"
+                          className="h-8 w-8 inline-flex items-center justify-center rounded-md text-stone-500 hover:text-[#2a1215] hover:bg-stone-100"
                         >
                           <ExternalLink className="w-4 h-4" />
                         </a>
@@ -172,7 +172,7 @@ export const WishlistSection: React.FC = () => {
           </Panel>
           {done.length > 0 && (
             <Panel title="Comprados e desistências" meta={done.length} bodyClassName="!pt-0">
-              <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+              <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
                 {done.slice(0, 15).map((d) => (
                   <li key={d.id}>
                     <button onClick={() => setEditing(d)} className="w-full flex items-center justify-between gap-3 py-2.5 text-left">

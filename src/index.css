@@ -1,37 +1,44 @@
 @import "tailwindcss";
 
 /*
- * Bruna OS design tokens.
- * Restrained palette: tinted neutrals (hue toward the bordeaux brand) + one accent.
- * Tailwind's stock hues used across the views are remapped here so every module
- * shares the same calm system: blue/indigo/violet/teal/sky collapse into neutrals,
- * emerald and amber become muted semantic greens/ochres, rose/pink follow the brand.
+ * Bruna OS design tokens — estética "Retrospectiva 2026 das Amigas":
+ * zine maximalista y2k em rosa choque, cereja e cacau, com lima ácido de tempero.
+ * Cards de papel com contorno cacau e sombra dura, stickers em pílula, xadrez da marca.
+ * Os tons do Tailwind usados nas telas são remapeados aqui para a mesma paleta.
  */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
-  /* Data that used monospace now uses Inter with tabular figures */
-  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
 
-  --color-brand: #8b1538;
-  --color-brand-strong: #6f0f2c;
-  --color-brand-soft: #f7ecef;
-  --color-ink: #1c1a1e;
-  --color-muted: #625d66;
-  --color-line: #e6e4e8;
-  --color-canvas: #f6f5f7;
+  --color-brand: #c8102e;
+  --color-brand-strong: #8a0b20;
+  --color-brand-soft: #ffb3d1;
+  --color-hot: #ff2e88;
+  --color-cherry: #c8102e;
+  --color-tint: #ffb3d1;
+  --color-acid: #d9f45a;
+  --color-paper: #fff8f0;
+  --color-ink: #2a1215;
+  --color-muted: #6b3a44;
+  --color-line: #e8a6be;
+  --color-canvas: #ffe4ee;
 
-  --color-stone-50: oklch(0.985 0.002 350);
-  --color-stone-100: oklch(0.966 0.003 350);
-  --color-stone-200: oklch(0.925 0.004 350);
-  --color-stone-300: oklch(0.87 0.006 350);
-  --color-stone-400: oklch(0.58 0.009 350);
-  --color-stone-500: oklch(0.52 0.01 350);
-  --color-stone-600: oklch(0.45 0.01 350);
-  --color-stone-700: oklch(0.37 0.01 350);
-  --color-stone-800: oklch(0.27 0.009 350);
-  --color-stone-900: oklch(0.21 0.008 350);
-  --color-stone-950: oklch(0.15 0.006 350);
+  /* "branco" vira papel creme */
+  --color-white: #fff8f0;
+
+  --color-stone-50: oklch(0.975 0.018 355);
+  --color-stone-100: oklch(0.95 0.03 355);
+  --color-stone-200: oklch(0.9 0.05 355);
+  --color-stone-300: oklch(0.83 0.07 355);
+  --color-stone-400: oklch(0.6 0.07 5);
+  --color-stone-500: oklch(0.52 0.075 8);
+  --color-stone-600: oklch(0.44 0.07 10);
+  --color-stone-700: oklch(0.36 0.06 12);
+  --color-stone-800: oklch(0.28 0.05 15);
+  --color-stone-900: oklch(0.22 0.04 18);
+  --color-stone-950: oklch(0.16 0.03 18);
 
   --color-slate-50: var(--color-stone-50);
   --color-slate-100: var(--color-stone-100);
@@ -45,17 +52,17 @@
   --color-slate-900: var(--color-stone-900);
   --color-slate-950: var(--color-stone-950);
 
-  --color-emerald-50: oklch(0.97 0.018 155);
-  --color-emerald-100: oklch(0.945 0.03 155);
-  --color-emerald-200: oklch(0.89 0.045 155);
-  --color-emerald-300: oklch(0.8 0.06 155);
-  --color-emerald-400: oklch(0.66 0.075 155);
-  --color-emerald-500: oklch(0.56 0.08 155);
-  --color-emerald-600: oklch(0.49 0.075 155);
-  --color-emerald-700: oklch(0.42 0.065 155);
-  --color-emerald-800: oklch(0.35 0.055 155);
-  --color-emerald-900: oklch(0.29 0.045 155);
-  --color-emerald-950: oklch(0.2 0.03 155);
+  --color-emerald-50: oklch(0.97 0.05 125);
+  --color-emerald-100: oklch(0.94 0.09 122);
+  --color-emerald-200: oklch(0.9 0.13 120);
+  --color-emerald-300: oklch(0.85 0.16 118);
+  --color-emerald-400: oklch(0.72 0.16 125);
+  --color-emerald-500: oklch(0.6 0.15 135);
+  --color-emerald-600: oklch(0.5 0.13 140);
+  --color-emerald-700: oklch(0.42 0.11 142);
+  --color-emerald-800: oklch(0.35 0.09 145);
+  --color-emerald-900: oklch(0.29 0.07 145);
+  --color-emerald-950: oklch(0.2 0.05 145);
 
   --color-amber-50: oklch(0.975 0.02 80);
   --color-amber-100: oklch(0.945 0.04 80);
@@ -69,17 +76,17 @@
   --color-amber-900: oklch(0.33 0.055 60);
   --color-amber-950: oklch(0.23 0.04 60);
 
-  --color-rose-50: oklch(0.975 0.01 5);
-  --color-rose-100: oklch(0.95 0.02 5);
-  --color-rose-200: oklch(0.9 0.04 5);
-  --color-rose-300: oklch(0.82 0.07 5);
-  --color-rose-400: oklch(0.68 0.11 5);
-  --color-rose-500: oklch(0.56 0.14 5);
-  --color-rose-600: oklch(0.48 0.15 5);
-  --color-rose-700: oklch(0.42 0.14 5);
-  --color-rose-800: oklch(0.36 0.12 5);
-  --color-rose-900: oklch(0.3 0.1 5);
-  --color-rose-950: oklch(0.21 0.07 5);
+  --color-rose-50: oklch(0.97 0.025 355);
+  --color-rose-100: oklch(0.94 0.05 355);
+  --color-rose-200: oklch(0.88 0.09 355);
+  --color-rose-300: oklch(0.8 0.14 355);
+  --color-rose-400: oklch(0.7 0.2 0);
+  --color-rose-500: oklch(0.64 0.24 0);
+  --color-rose-600: oklch(0.55 0.22 18);
+  --color-rose-700: oklch(0.48 0.2 22);
+  --color-rose-800: oklch(0.4 0.16 22);
+  --color-rose-900: oklch(0.32 0.12 20);
+  --color-rose-950: oklch(0.22 0.08 20);
 
   --color-pink-50: var(--color-rose-50);
   --color-pink-100: var(--color-rose-100);
@@ -207,13 +214,13 @@
   --color-fuchsia-600: var(--color-rose-600);
   --color-fuchsia-700: var(--color-rose-700);
 
-  --shadow-2xs: 0 1px 1px 0 rgb(28 26 30 / 0.03);
-  --shadow-xs: 0 1px 2px 0 rgb(28 26 30 / 0.04);
-  --shadow-sm: 0 1px 2px 0 rgb(28 26 30 / 0.05), 0 1px 1px -1px rgb(28 26 30 / 0.04);
-  --shadow-md: 0 2px 6px -1px rgb(28 26 30 / 0.07);
-  --shadow-lg: 0 6px 16px -4px rgb(28 26 30 / 0.1);
-  --shadow-xl: 0 10px 24px -6px rgb(28 26 30 / 0.12);
-  --shadow-2xl: 0 16px 40px -10px rgb(28 26 30 / 0.18);
+  --shadow-2xs: 1px 1px 0 0 #2a1215;
+  --shadow-xs: 2px 2px 0 0 #2a1215;
+  --shadow-sm: 3px 3px 0 0 #2a1215;
+  --shadow-md: 4px 4px 0 0 #2a1215;
+  --shadow-lg: 6px 6px 0 0 #2a1215;
+  --shadow-xl: 8px 8px 0 0 #2a1215;
+  --shadow-2xl: 10px 10px 0 0 #2a1215;
 }
 
 @layer base {
@@ -222,8 +229,10 @@
   }
   body {
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
     background-color: var(--color-canvas);
+    /* pontinhos de papel de caderno */
+    background-image: radial-gradient(var(--color-line) 1px, transparent 1.4px);
+    background-size: 20px 20px;
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -232,16 +241,17 @@
   h2,
   h3 {
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-brand-soft);
-    color: var(--color-brand-strong);
+    background: var(--color-acid);
+    color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 3px solid var(--color-hot);
     outline-offset: 2px;
   }
   input::placeholder,
@@ -257,19 +267,21 @@
   letter-spacing: 0;
 }
 
-/* Page titles only: the one serif moment in the interface */
+/* Títulos editoriais: Instrument Serif sempre em itálico */
 .font-display {
   font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
-/* Legacy heading classes from the prototype now render in the UI sans */
+/* Títulos de cartão herdados do protótipo viram serifa editorial em itálico */
 .font-serif-title,
 .font-editorial {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.011em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .font-sans-ui {
@@ -277,8 +289,11 @@
 }
 
 @utility eyebrow {
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--color-muted);
 }
 
@@ -289,25 +304,27 @@
 
 @utility heading-display {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-style: italic;
+  font-size: 2.25rem;
+  font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.15;
   color: var(--color-ink);
 }
 
 @utility surface {
-  background-color: #ffffff;
-  border: 1px solid var(--color-line);
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-ink);
   border-radius: 0.75rem;
+  box-shadow: 5px 5px 0 0 var(--color-ink);
 }
 
 @utility field {
   width: 100%;
   min-height: 2.5rem;
   border-radius: 0.5rem;
-  border: 1px solid var(--color-line);
-  background-color: #ffffff;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-paper);
   padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
   color: var(--color-ink);
@@ -321,10 +338,109 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-stone-300);
+  background: var(--color-hot);
   border: 2px solid transparent;
   background-clip: padding-box;
   border-radius: 9999px;
+}
+
+/* ───────── zine kit ───────── */
+
+.font-hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+}
+
+@layer components {
+/* rótulo de arquivo: mono, caixa alta, espaçado */
+.zine-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* sticker em pílula com contorno e sombra dura */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+  background: var(--color-acid);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.sticker--pink { background: var(--color-hot); }
+.sticker--cherry { background: var(--color-cherry); color: var(--color-paper); }
+.sticker--paper { background: var(--color-paper); }
+.sticker--tint { background: var(--color-tint); }
+
+/* xadrez da marca */
+.checker {
+  background: repeating-conic-gradient(var(--color-cherry) 0 25%, var(--color-hot) 0 50%) 0 0 / 24px 24px;
+}
+.checker--soft {
+  background: repeating-conic-gradient(var(--color-ink) 0 25%, var(--color-tint) 0 50%) 0 0 / 24px 24px;
+}
+
+/* fita adesiva lima */
+.tape {
+  position: absolute;
+  width: 84px;
+  height: 22px;
+  background: rgb(217 244 90 / 0.8);
+  border-left: 2px dashed rgb(42 18 21 / 0.15);
+  border-right: 2px dashed rgb(42 18 21 / 0.15);
+  pointer-events: none;
+}
+
+/* faixa que corre: ticker y2k */
+@keyframes zine-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  min-width: max-content;
+  animation: zine-marquee 28s linear infinite;
+}
+
+@keyframes zine-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.75) rotate(25deg); opacity: 0.7; }
+}
+.twinkle { display: inline-block; animation: zine-twinkle 2.4s ease-in-out infinite; }
+}
+
+/*
+ * Todo cartão de papel do app (borda + canto arredondado grande) vira recorte colado:
+ * contorno cacau de 2px e sombra dura, sem desfoque.
+ */
+:where(.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-lg).border:not(.border-0):not(.border-dashed) {
+  border-width: 2px;
+}
+:where(.rounded-xl, .rounded-2xl, .rounded-3xl).border:not(.shadow-none):not(.border-dashed) {
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+}
+
+/* campos e botões com contorno mais firme */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]).border,
+select.border,
+textarea.border {
+  border-width: 2px;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-hot);
 }
 
 @media (prefers-reduced-motion: reduce) {

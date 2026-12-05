@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { NavigationTab } from '../types';
-import { BrandBLogo } from './BrandB';
+import { BrandBIcon } from './BrandB';
 import { todayISO } from '../utils/dateUtils';
 
 interface NavItem {
@@ -86,13 +86,22 @@ export const Sidebar: React.FC = () => {
 
   const renderNav = (isMobile: boolean) => (
     <>
+      {/* faixa de xadrez sangrando para fora, como recorte colado no topo */}
+      <div aria-hidden="true" className="checker h-4 -mx-3 -mt-5 mb-5 border-b-2 border-[#2a1215]" />
+
       <div className="flex items-center justify-between px-2 pb-6">
-        <BrandBLogo size="md" />
+        <div className="flex items-center gap-3">
+          <BrandBIcon size="lg" />
+          <div className="leading-none">
+            <div className="text-[24px] font-extrabold tracking-tight text-[#ffe4ee]">bruna os</div>
+            <div className="font-hand text-[19px] text-[#ffb3d1] -rotate-2 mt-1">edição 2026 ✦</div>
+          </div>
+        </div>
         {isMobile && (
           <button
             onClick={() => setIsMobileNavOpen(false)}
             aria-label="Fechar menu"
-            className="p-2 -mr-2 rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-100"
+            className="p-2 -mr-2 rounded-full text-[#ffb3d1] hover:text-[#2a1215] hover:bg-[#d9f45a]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -102,8 +111,13 @@ export const Sidebar: React.FC = () => {
       <nav className="flex-1 space-y-6" aria-label="Seções">
         {groups.map((group, gi) => (
           <div key={gi}>
-            {group.title && <div className="px-2 pb-1.5 text-xs font-medium text-stone-500">{group.title}</div>}
-            <ul className="space-y-0.5">
+            {group.title && (
+              <div className="px-2 pb-2 zine-label text-[#ff2e88] flex items-center gap-2">
+                <span aria-hidden="true">✦</span>
+                {group.title}
+              </div>
+            )}
+            <ul className="space-y-1">
               {group.items.map((item) => {
                 const active = currentTab === item.id;
                 const Icon = item.icon;
@@ -116,16 +130,20 @@ export const Sidebar: React.FC = () => {
                         if (isMobile) setIsMobileNavOpen(false);
                       }}
                       aria-current={active ? 'page' : undefined}
-                      className={`w-full flex items-center gap-2.5 px-2 py-2 rounded-md text-sm text-left transition-colors ${
+                      className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-full text-[15px] lowercase text-left transition-all ${
                         active
-                          ? 'bg-[#f7ecef] text-[#6f0f2c] font-medium'
-                          : 'text-stone-700 hover:bg-stone-100 hover:text-[#1c1a1e]'
+                          ? 'bg-[#d9f45a] text-[#2a1215] font-bold border-2 border-[#2a1215] shadow-[3px_3px_0_0_#ff2e88] -rotate-1'
+                          : 'text-[#ffe4ee] border-2 border-transparent hover:border-[#ff2e88] hover:text-[#ff2e88]'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#8b1538]' : 'text-stone-500'}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#2a1215]' : 'text-[#ffb3d1]'}`} />
                       <span className="flex-1 truncate">{item.label}</span>
                       {!!item.count && (
-                        <span className={`text-xs tabular-nums ${active ? 'text-[#8b1538]' : 'text-stone-500'}`}>
+                        <span
+                          className={`min-w-5 h-5 px-1.5 rounded-full text-[11px] font-mono font-medium flex items-center justify-center tabular-nums ${
+                            active ? 'bg-[#2a1215] text-[#d9f45a]' : 'bg-[#ff2e88] text-[#2a1215]'
+                          }`}
+                        >
                           {item.count}
                         </span>
                       )}
@@ -138,13 +156,14 @@ export const Sidebar: React.FC = () => {
         ))}
       </nav>
 
-      <div className="mt-6 pt-4 border-t border-[#e6e4e8] flex items-center gap-2.5 px-2">
-        <div className="w-8 h-8 rounded-full bg-stone-100 text-stone-700 flex items-center justify-center text-xs font-semibold shrink-0">
-          BB
+      <div className="relative mt-8 mx-1 rotate-1 bg-[#fff8f0] border-2 border-[#2a1215] shadow-[4px_4px_0_0_#ff2e88] p-3 flex items-center gap-2.5">
+        <span aria-hidden="true" className="tape -top-3 left-1/2 -ml-[42px] -rotate-3" />
+        <div className="w-9 h-9 rounded-full bg-[#ff2e88] border-2 border-[#2a1215] text-[#2a1215] flex items-center justify-center text-xs font-extrabold shrink-0">
+          bb
         </div>
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="text-sm font-medium text-[#1c1a1e] truncate">Bruna Beltrão</div>
-          <div className="text-xs text-stone-500 truncate">FDR · UFPE</div>
+          <div className="text-sm font-bold text-[#2a1215] truncate lowercase">bruna beltrão</div>
+          <div className="zine-label text-stone-500 truncate">fdr · ufpe</div>
         </div>
       </div>
     </>
@@ -155,20 +174,20 @@ export const Sidebar: React.FC = () => {
       <aside
         id="sidebar-navigation"
         aria-label="Menu principal"
-        className="hidden lg:flex w-60 h-[100dvh] sticky top-0 bg-white border-r border-[#e6e4e8] flex-col px-3 py-5 shrink-0 overflow-y-auto"
+        className="hidden lg:flex w-64 h-[100dvh] sticky top-0 bg-[#2a1215] border-r-2 border-[#2a1215] flex-col px-3 py-5 shrink-0 overflow-y-auto"
       >
         {renderNav(false)}
       </aside>
 
       {isMobileNavOpen && (
-        <div onClick={() => setIsMobileNavOpen(false)} className="fixed inset-0 bg-stone-900/40 z-40 lg:hidden" />
+        <div onClick={() => setIsMobileNavOpen(false)} className="fixed inset-0 bg-[#2a1215]/50 z-40 lg:hidden" />
       )}
       <aside
         id="sidebar-navigation-mobile"
         aria-label="Menu"
         aria-hidden={!isMobileNavOpen}
-        className={`fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-white flex flex-col px-3 py-5 shadow-xl z-50 overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
-          isMobileNavOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-[#2a1215] flex flex-col px-3 py-5 z-50 overflow-y-auto transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+          isMobileNavOpen ? 'translate-x-0 shadow-[6px_0_0_0_#ff2e88]' : '-translate-x-full'
         }`}
       >
         {renderNav(true)}

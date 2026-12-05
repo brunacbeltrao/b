@@ -183,13 +183,13 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
           </div>
 
           {/* Mode Switcher */}
-          <div className="flex items-center gap-1.5 p-1.5 bg-[#f6f5f7] border border-[#625d66]/30 rounded-full shrink-0">
+          <div className="flex items-center gap-1.5 p-1.5 bg-[#ffe4ee] border border-[#6b3a44]/30 rounded-full shrink-0">
             <button
               onClick={() => setActiveTab('chat')}
               className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-colors flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'chat'
-                  ? 'bg-[#8b1538] text-white shadow-xs'
-                  : 'text-[#625d66] hover:text-[#1c1a1e]'
+                  ? 'bg-[#c8102e] text-white shadow-xs'
+                  : 'text-[#6b3a44] hover:text-[#2a1215]'
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" />
@@ -199,8 +199,8 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
               onClick={() => setActiveTab('resumo')}
               className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-colors flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'resumo'
-                  ? 'bg-[#8b1538] text-white shadow-xs'
-                  : 'text-[#625d66] hover:text-[#1c1a1e]'
+                  ? 'bg-[#c8102e] text-white shadow-xs'
+                  : 'text-[#6b3a44] hover:text-[#2a1215]'
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
@@ -210,13 +210,13 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
         </div>
 
         {/* Fast Prompt Bar */}
-        <div className="mt-6 bg-[#f6f5f7] border border-[#625d66]/30 rounded-2xl p-4 shadow-xs">
-          <div className="text-xs font-bold text-[#1c1a1e] mb-2 flex items-center justify-between">
+        <div className="mt-6 bg-[#ffe4ee] border border-[#6b3a44]/30 rounded-2xl p-4 shadow-xs">
+          <div className="text-xs font-bold text-[#2a1215] mb-2 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#8b1538]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#c8102e]" />
               Pergunta Rápida sobre o Semestre
             </span>
-            <span className="text-[11px] text-[#625d66] font-normal hidden sm:inline">
+            <span className="text-[11px] text-[#6b3a44] font-normal hidden sm:inline">
               Foco em acompanhamento das aulas da LDS FDR
             </span>
           </div>
@@ -229,18 +229,18 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
               onKeyDown={e => {
                 if (e.key === 'Enter') handleQuickPrompt(promptInput);
               }}
-              className="flex-1 px-4 py-2.5 text-xs sm:text-sm bg-white border border-[#625d66]/35 rounded-full text-[#1c1a1e] placeholder-[#625d66]/70 focus:outline-none focus:ring-2 focus:ring-[#8b1538]"
+              className="flex-1 px-4 py-2.5 text-xs sm:text-sm bg-white border border-[#6b3a44]/35 rounded-full text-[#2a1215] placeholder-[#6b3a44]/70 focus:outline-none focus:ring-2 focus:ring-[#ff2e88]"
             />
             <button
               onClick={() => handleQuickPrompt(promptInput)}
-              className="px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#8b1538] hover:bg-[#6f0f2c] rounded-full shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#c8102e] hover:bg-[#a00d25] rounded-full shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Perguntar</span>
             </button>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#625d66]">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6b3a44]">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] font-medium mr-1">Sugestões de temas:</span>
               {[
@@ -253,7 +253,7 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
                 <button
                   key={idx}
                   onClick={() => handleQuickPrompt(chip)}
-                  className="text-[11px] px-3 py-1 bg-[#f6f5f7] hover:bg-white text-[#6f0f2c] border border-[#625d66]/30 rounded-full transition-colors cursor-pointer"
+                  className="text-[11px] px-3 py-1 bg-[#ffe4ee] hover:bg-white text-[#8a0b20] border border-[#6b3a44]/30 rounded-full transition-colors cursor-pointer"
                 >
                   {chip}
                 </button>
@@ -261,9 +261,9 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
             </div>
             <button
               onClick={() => setIsNotebookModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold text-[#6f0f2c] bg-white hover:bg-[#f6f5f7] border border-[#625d66]/40 rounded-full transition-colors cursor-pointer shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold text-[#8a0b20] bg-white hover:bg-[#ffe4ee] border border-[#6b3a44]/40 rounded-full transition-colors cursor-pointer shadow-2xs"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#8b1538]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#c8102e]" />
               <span>Exportar para NotebookLM</span>
             </button>
           </div>
@@ -272,11 +272,11 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
 
       {/* Main Tab Area */}
       {activeTab === 'chat' ? (
-        <div className="max-w-4xl mx-auto bg-[#f6f5f7] border border-[#e6e4e8] rounded-2xl shadow-md overflow-hidden flex flex-col h-[650px]">
+        <div className="max-w-4xl mx-auto bg-[#ffe4ee] border border-[#2a1215] rounded-2xl shadow-md overflow-hidden flex flex-col h-[650px]">
           {/* Chat header */}
-          <div className="bg-white text-[#1c1a1e] border-b border-[#e6e4e8] px-6 py-4 flex items-center justify-between">
+          <div className="bg-white text-[#2a1215] border-b border-[#2a1215] px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <LdsCrest size={32} color="#f6f5f7" />
+              <LdsCrest size={32} color="#ffe4ee" />
               <div>
                 <div className="font-serif-title text-xl font-semibold">
                   Tutor Inteligente de Direito Societário
@@ -300,20 +300,20 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
               >
                 {msg.role === 'assistant' && (
                   <div className="shrink-0 mt-1">
-                    <LdsCrest size={24} color="#8b1538" />
+                    <LdsCrest size={24} color="#c8102e" />
                   </div>
                 )}
                 <div
                   className={`max-w-[85%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed shadow-xs ${
                     msg.role === 'user'
-                      ? 'bg-[#8b1538] text-[#1c1a1e] font-sans rounded-br-xs'
-                      : 'bg-white text-[#1c1a1e] border border-[#e6e4e8] rounded-bl-xs'
+                      ? 'bg-[#c8102e] text-[#2a1215] font-sans rounded-br-xs'
+                      : 'bg-white text-[#2a1215] border border-[#2a1215] rounded-bl-xs'
                   }`}
                 >
                   <div className="whitespace-pre-wrap">{msg.content}</div>
                   {msg.lessonReferenced && (
-                    <div className="mt-3 pt-2.5 border-t border-[#e6e4e8] flex items-center justify-between gap-2">
-                      <span className="text-[11px] text-[#625d66]">
+                    <div className="mt-3 pt-2.5 border-t border-[#2a1215] flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-[#6b3a44]">
                         Referência oficial: Aula {msg.lessonReferenced.toString().padStart(2, '0')}
                       </span>
                       <button
@@ -321,7 +321,7 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
                           setSelectedLessonNumber(msg.lessonReferenced!);
                           handleGenerateSummary(msg.lessonReferenced!);
                         }}
-                        className="text-[11px] text-[#8b1538] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-[11px] text-[#c8102e] font-bold hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <span>Gerar Esquema de Estudo</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -332,15 +332,15 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
               </div>
             ))}
             {isChatLoading && (
-              <div className="flex items-center gap-2 text-xs text-[#625d66] italic p-2">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#8b1538]" />
+              <div className="flex items-center gap-2 text-xs text-[#6b3a44] italic p-2">
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#c8102e]" />
                 <span>O Tutor Gemini está consultando a jurisprudência e a Lei 6.404/76...</span>
               </div>
             )}
           </div>
 
           {/* Chat input box */}
-          <div className="p-4 bg-white border-t border-[#e6e4e8]">
+          <div className="p-4 bg-white border-t border-[#2a1215]">
             <div className="flex gap-2">
               <input
                 type="text"
@@ -351,12 +351,12 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
                   if (e.key === 'Enter') handleSendChatMessage();
                 }}
                 disabled={isChatLoading}
-                className="flex-1 bg-[#f6f5f7] border border-[#625d66]/35 rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#1c1a1e] focus:outline-none focus:ring-2 focus:ring-[#8b1538]"
+                className="flex-1 bg-[#ffe4ee] border border-[#6b3a44]/35 rounded-full px-4 py-2.5 text-xs sm:text-sm text-[#2a1215] focus:outline-none focus:ring-2 focus:ring-[#ff2e88]"
               />
               <button
                 onClick={handleSendChatMessage}
                 disabled={isChatLoading || !chatInput.trim()}
-                className="px-5 py-2.5 bg-[#8b1538] hover:bg-[#6f0f2c] disabled:opacity-50 text-white rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                className="px-5 py-2.5 bg-[#c8102e] hover:bg-[#a00d25] disabled:opacity-50 text-white rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Enviar</span>
@@ -368,19 +368,19 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
         /* Summary & Notebook Generator Tab */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 space-y-6">
-            <div className="bg-white border border-[#e6e4e8] rounded-2xl p-5 shadow-xs space-y-4">
-              <h3 className="text-xs font-medium text-[#8b1538] flex items-center gap-2">
-                <Calendar className="w-3.5 h-3.5 text-[#625d66]" />
+            <div className="bg-white border border-[#2a1215] rounded-2xl p-5 shadow-xs space-y-4">
+              <h3 className="text-xs font-medium text-[#c8102e] flex items-center gap-2">
+                <Calendar className="w-3.5 h-3.5 text-[#6b3a44]" />
                 <span>Selecione a Aula para Revisão</span>
               </h3>
               <div>
-                <label className="block text-xs text-[#625d66] mb-1 font-medium">
+                <label className="block text-xs text-[#6b3a44] mb-1 font-medium">
                   Aula do Ciclo-base 2026.2:
                 </label>
                 <select
                   value={selectedLessonNumber}
                   onChange={e => setSelectedLessonNumber(Number(e.target.value))}
-                  className="w-full bg-[#f6f5f7] border border-[#625d66]/35 rounded-xl p-2.5 text-xs text-[#1c1a1e] focus:outline-none focus:ring-2 focus:ring-[#8b1538]"
+                  className="w-full bg-[#ffe4ee] border border-[#6b3a44]/35 rounded-xl p-2.5 text-xs text-[#2a1215] focus:outline-none focus:ring-2 focus:ring-[#ff2e88]"
                 >
                   {LESSONS_DATABASE.map(lesson => (
                     <option key={lesson.id} value={lesson.lessonNumber}>
@@ -389,21 +389,21 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
                   ))}
                 </select>
               </div>
-              <div className="p-3.5 bg-[#f6f5f7] rounded-2xl border border-[#e6e4e8] text-xs space-y-1.5">
-                <div className="font-bold text-[#8b1538] font-serif text-sm">
+              <div className="p-3.5 bg-[#ffe4ee] rounded-2xl border border-[#2a1215] text-xs space-y-1.5">
+                <div className="font-bold text-[#c8102e] font-serif text-sm">
                   {selectedLesson.title}
                 </div>
-                <div className="text-[11px] text-[#625d66]">
+                <div className="text-[11px] text-[#6b3a44]">
                   Data: {selectedLesson.fullDate} • Fase: {selectedLesson.phase}
                 </div>
                 {selectedLesson.actualProfessor && (
-                  <div className="text-[11px] text-[#1c1a1e] font-semibold">
+                  <div className="text-[11px] text-[#2a1215] font-semibold">
                     Prof. {selectedLesson.actualProfessor}
                   </div>
                 )}
               </div>
               <div>
-                <label className="block text-xs text-[#625d66] mb-1 font-medium">
+                <label className="block text-xs text-[#6b3a44] mb-1 font-medium">
                   Foco Dogmático Personalizado (Opcional):
                 </label>
                 <input
@@ -411,13 +411,13 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
                   placeholder="Ex: Responsabilidade dos administradores..."
                   value={customFocus}
                   onChange={e => setCustomFocus(e.target.value)}
-                  className="w-full bg-[#f6f5f7] border border-[#e6e4e8] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-[#8b1538]"
+                  className="w-full bg-[#ffe4ee] border border-[#2a1215] rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-[#ff2e88]"
                 />
               </div>
               <button
                 onClick={() => handleGenerateSummary(selectedLessonNumber, customFocus)}
                 disabled={isGenerating}
-                className="w-full py-2.5 bg-[#8b1538] hover:bg-[#6f0f2c] text-white rounded-full text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                className="w-full py-2.5 bg-[#c8102e] hover:bg-[#a00d25] text-white rounded-full text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-xs"
               >
                 {isGenerating ? (
                   <>
@@ -435,20 +435,20 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
           </div>
 
           <div className="lg:col-span-8">
-            <div className="bg-white border border-[#e6e4e8] rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e4e8] pb-4">
+            <div className="bg-white border border-[#2a1215] rounded-2xl p-6 sm:p-8 shadow-xs space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2a1215] pb-4">
                 <div>
-                  <h3 className="font-serif-title text-2xl font-semibold text-[#1c1a1e]">
+                  <h3 className="font-serif-title text-2xl font-semibold text-[#2a1215]">
                     Esquema Sintético para Anotações
                   </h3>
-                  <p className="text-xs text-[#625d66]">
+                  <p className="text-xs text-[#6b3a44]">
                     Estrutura pronta para colar nas suas anotações da aula ou no Google NotebookLM.
                   </p>
                 </div>
                 {generatedSummary && (
                   <button
                     onClick={handleCopySummary}
-                    className="px-4 py-2 bg-[#f6f5f7] hover:bg-[#f6f5f7] text-[#6f0f2c] border border-[#625d66]/35 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                    className="px-4 py-2 bg-[#ffe4ee] hover:bg-[#ffe4ee] text-[#8a0b20] border border-[#6b3a44]/35 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
                   >
                     {copiedSummary ? (
                       <>
@@ -457,7 +457,7 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5 text-[#8b1538]" />
+                        <Copy className="w-3.5 h-3.5 text-[#c8102e]" />
                         <span>Copiar Esquema Completo</span>
                       </>
                     )}
@@ -466,12 +466,12 @@ ${result.data.doctrineQuotes?.map((dq: any) => `> "${dq.quote}" — ${dq.author}
               </div>
 
               {generatedSummary ? (
-                <div className="bg-[#f6f5f7] border border-[#625d66]/25 rounded-2xl p-5 text-xs sm:text-sm text-[#1c1a1e] leading-relaxed whitespace-pre-line font-serif shadow-inner">
+                <div className="bg-[#ffe4ee] border border-[#6b3a44]/25 rounded-2xl p-5 text-xs sm:text-sm text-[#2a1215] leading-relaxed whitespace-pre-line font-serif shadow-inner">
                   {generatedSummary}
                 </div>
               ) : (
-                <div className="text-center py-16 text-xs text-[#625d66] space-y-3">
-                  <BookOpen className="w-8 h-8 text-[#625d66]/60 mx-auto" />
+                <div className="text-center py-16 text-xs text-[#6b3a44] space-y-3">
+                  <BookOpen className="w-8 h-8 text-[#6b3a44]/60 mx-auto" />
                   <p className="max-w-md mx-auto">
                     Selecione uma aula à esquerda e clique em <strong>"Gerar Esquema de Estudo"</strong> para receber uma síntese dogmática com doutrina, leis e julgados formatados para seu caderno.
                   </p>

@@ -36,11 +36,11 @@ export interface PersonalDeadline {
 
 export type EventCategory = 
   | 'estagio'        // #0d9488 (Projetos / Atividades)
-  | 'lds'            // #8b1538 (Bordô/Vinho)
-  | 'fdr'            // #625d66 (Azul/Marinho suave)
+  | 'lds'            // #c8102e (Bordô/Vinho)
+  | 'fdr'            // #6b3a44 (Azul/Marinho suave)
   | 'descanso'       // #c89d56 (Dourado/Champagne)
   | 'espiritualidade'
-  | 'pessoal';       // #c9a3ae (Rosa seco)
+  | 'pessoal';       // #e8a6be (Rosa seco)
 
 export interface CalendarEvent {
   id: string;

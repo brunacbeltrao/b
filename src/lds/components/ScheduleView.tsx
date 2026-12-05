@@ -256,10 +256,10 @@ ${(lesson.legislation || []).map(l => `### ${l.lawTag} - ${l.article} (${l.sourc
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3 text-sm text-stone-600">
           <span className="tabular-nums">
-            <span className="font-semibold text-[#1c1a1e]">{completedCount}</span> de {lessons.length} aulas realizadas
+            <span className="font-semibold text-[#2a1215]">{completedCount}</span> de {lessons.length} aulas realizadas
           </span>
           <div className="hidden sm:block w-32 h-1.5 rounded-full bg-stone-200 overflow-hidden">
-            <div className="h-full bg-[#8b1538] rounded-full" style={{ width: `${progressPercent}%` }} />
+            <div className="h-full bg-[#c8102e] rounded-full" style={{ width: `${progressPercent}%` }} />
           </div>
         </div>
         <Button variant="primary" icon={Plus} onClick={() => setShowAddLessonModal(true)}>
@@ -272,7 +272,7 @@ ${(lesson.legislation || []).map(l => `### ${l.lawTag} - ${l.article} (${l.sourc
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div className="min-w-0 max-w-2xl">
               <div className="text-xs text-stone-500">Aula {currentLesson.lessonNumber}</div>
-              <div className="text-base font-semibold text-[#1c1a1e] leading-snug mt-0.5">{currentLesson.title}</div>
+              <div className="text-base font-semibold text-[#2a1215] leading-snug mt-0.5">{currentLesson.title}</div>
               {currentLesson.subtitle && <p className="text-sm text-stone-600 mt-1">{currentLesson.subtitle}</p>}
             </div>
             <div className="flex gap-2 shrink-0">
@@ -326,7 +326,7 @@ ${(lesson.legislation || []).map(l => `### ${l.lawTag} - ${l.article} (${l.sourc
             if (!items.length) return null;
             return (
               <Panel key={phase} title={phase} meta={items.length} bodyClassName="!px-0 !pb-2">
-                <ul className="divide-y divide-[#e6e4e8] border-t border-[#e6e4e8]">
+                <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
                   {items.map((lesson) => {
                     const professor = lesson.actualProfessor || lesson.instructorName;
                     return (
@@ -334,7 +334,7 @@ ${(lesson.legislation || []).map(l => `### ${l.lawTag} - ${l.article} (${l.sourc
                         key={lesson.id}
                         className={cx(
                           'group flex items-center gap-3 sm:gap-4 px-5 py-3 hover:bg-stone-50 cursor-pointer',
-                          lesson.status === 'current' && 'bg-[#fbf7f8]',
+                          lesson.status === 'current' && 'bg-[#fff8f0]',
                         )}
                         onClick={() => setActiveLessonModal(lesson)}
                       >
@@ -344,14 +344,14 @@ ${(lesson.legislation || []).map(l => `### ${l.lawTag} - ${l.article} (${l.sourc
                           onClick={(e) => e.stopPropagation()}
                           onChange={(e) => handleToggleStatus(lesson, e as unknown as React.MouseEvent)}
                           aria-label={`Marcar aula ${lesson.lessonNumber} como realizada`}
-                          className="w-4 h-4 accent-[#8b1538] shrink-0 cursor-pointer"
+                          className="w-4 h-4 accent-[#ff2e88] shrink-0 cursor-pointer"
                         />
                         <div className="w-14 shrink-0 text-sm text-stone-500 tabular-nums">{lesson.dateStr}</div>
                         <div className="min-w-0 flex-1">
                           <div
                             className={cx(
                               'text-sm leading-snug',
-                              lesson.status === 'completed' ? 'text-stone-600' : 'text-[#1c1a1e] font-medium',
+                              lesson.status === 'completed' ? 'text-stone-600' : 'text-[#2a1215] font-medium',
                             )}
                           >
                             <span className="text-stone-400 tabular-nums mr-1.5">{lesson.lessonNumber}.</span>

@@ -198,7 +198,7 @@ export const LdsView: React.FC = () => {
         trailing={
           <button
             onClick={() => setIsConductModalOpen(true)}
-            className="h-10 text-sm text-stone-500 hover:text-[#8b1538] whitespace-nowrap"
+            className="h-10 text-sm text-stone-500 hover:text-[#c8102e] whitespace-nowrap"
           >
             Código de conduta
           </button>

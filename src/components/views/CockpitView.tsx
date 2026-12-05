@@ -24,8 +24,8 @@ const CATEGORY_LABEL: Record<EventCategory, string> = {
 
 /** Where a deadline comes from; each origin keeps one muted colour across the app */
 const ORIGINS: { id: DeadlineOrigin; label: string; dot: string }[] = [
-  { id: 'faculdade', label: 'Faculdade', dot: 'bg-[#1c1a1e]' },
-  { id: 'liga', label: 'Liga', dot: 'bg-[#8b1538]' },
+  { id: 'faculdade', label: 'Faculdade', dot: 'bg-[#2a1215]' },
+  { id: 'liga', label: 'Liga', dot: 'bg-[#c8102e]' },
   { id: 'estagio', label: 'Estágio', dot: 'bg-emerald-600' },
   { id: 'monitoria', label: 'Monitoria', dot: 'bg-sky-700' },
   { id: 'bev', label: 'Bevilaqua', dot: 'bg-amber-600' },
@@ -64,16 +64,16 @@ const Panel: React.FC<{
   children: React.ReactNode;
   className?: string;
 }> = ({ title, meta, action, children, className = '' }) => (
-  <section className={`bg-white border border-[#e6e4e8] rounded-xl ${className}`}>
+  <section className={`bg-white border-2 border-[#2a1215] rounded-xl shadow-[5px_5px_0_0_#2a1215] ${className}`}>
     <header className="flex items-center justify-between gap-3 px-5 pt-4 pb-3">
-      <div className="flex items-baseline gap-2 min-w-0">
-        <h2 className="text-[15px] font-semibold text-[#1c1a1e]">{title}</h2>
-        {meta && <span className="text-sm text-stone-500 tabular-nums">{meta}</span>}
+      <div className="flex items-center gap-2 min-w-0">
+        <h2 className="text-[20px] font-extrabold tracking-tight lowercase text-[#2a1215]">{title}</h2>
+        {meta && <span className="sticker sticker--tint !shadow-none !text-[10px] !py-0.5 -rotate-2 tabular-nums">{meta}</span>}
       </div>
       {action && (
         <button
           onClick={action.onClick}
-          className="flex items-center gap-1 text-sm text-stone-500 hover:text-[#8b1538] shrink-0"
+          className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#6b3a44] hover:text-[#c8102e] shrink-0"
         >
           {action.label}
           {action.navigates !== false && <ArrowRight className="w-3.5 h-3.5" />}
@@ -231,16 +231,44 @@ export const CockpitView: React.FC = () => {
     setNewPriority('');
   };
 
+  const pendingCount = priorities.length - doneCount;
+  const habitsDone = habits.filter((h) => h.completed).length;
+
   return (
+    <div className="space-y-6">
+      {/* capa do dia: rosa choque, xadrez e números gigantes no formato wrapped */}
+      <section className="relative overflow-hidden bg-[#ff2e88] text-[#2a1215] border-2 border-[#2a1215] shadow-[6px_6px_0_0_#2a1215]">
+        <div aria-hidden="true" className="checker h-4 border-b-2 border-[#2a1215]" />
+        <span aria-hidden="true" className="twinkle absolute top-8 right-6 text-3xl text-[#d9f45a] [text-shadow:2px_2px_0_#2a1215]">✦</span>
+        <div className="grid grid-cols-3 divide-x-2 divide-[#2a1215]">
+          {[
+            { n: pendingCount, label: pendingCount === 1 ? 'prioridade aberta' : 'prioridades abertas', tab: 'cockpit' as const },
+            { n: `${habitsDone}/${habits.length}`, label: 'hábitos feitos', tab: 'rotina' as const },
+            { n: todayEvents.length, label: todayEvents.length === 1 ? 'compromisso hoje' : 'compromissos hoje', tab: 'calendario' as const },
+          ].map((stat, i) => (
+            <button
+              key={stat.label}
+              onClick={() => stat.tab !== 'cockpit' && setCurrentTab(stat.tab)}
+              className="text-left px-4 sm:px-6 py-5 sm:py-6 hover:bg-[#ffb3d1]/40 transition-colors"
+            >
+              <div className="zine-label !text-[10px] sm:!text-[11px] mb-1">{String(i + 1).padStart(2, '0')} ·</div>
+              <div className="font-extrabold tracking-[-0.05em] leading-[0.85] text-[52px] sm:text-[88px] tabular-nums">{stat.n}</div>
+              <div className="font-display text-[17px] sm:text-[24px] leading-tight mt-1">{stat.label}</div>
+            </button>
+          ))}
+        </div>
+        <span className="sticker absolute bottom-3 right-4 rotate-3 hidden sm:inline-flex">bora, bru ✦</span>
+      </section>
+
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
       <div className="space-y-5 min-w-0">
         <Panel title="Prioridades" meta={priorities.length ? `${doneCount} de ${priorities.length}` : undefined}>
           {weekFocus.length > 0 && (
-            <div className="mb-3 pb-3 border-b border-[#e6e4e8]">
+            <div className="mb-3 pb-3 border-b border-[#2a1215]">
               <div className="text-xs font-medium text-stone-500 mb-1">Foco da semana</div>
               <ol className="space-y-0.5">
                 {weekFocus.map((f, i) => (
-                  <li key={i} className="text-sm text-[#1c1a1e] leading-snug">
+                  <li key={i} className="text-sm text-[#2a1215] leading-snug">
                     <span className="text-stone-400 tabular-nums mr-1.5">{i + 1}.</span>
                     {f}
                   </li>
@@ -259,12 +287,12 @@ export const CockpitView: React.FC = () => {
                   checked={p.completed}
                   onChange={() => togglePriority(p.id)}
                   aria-label={p.text}
-                  className="mt-0.5 w-4 h-4 accent-[#8b1538] shrink-0 cursor-pointer"
+                  className="mt-0.5 w-4 h-4 accent-[#ff2e88] shrink-0 cursor-pointer"
                 />
                 <span
                   onClick={() => togglePriority(p.id)}
                   className={`flex-1 text-sm leading-snug cursor-pointer ${
-                    p.completed ? 'line-through text-stone-400' : 'text-[#1c1a1e]'
+                    p.completed ? 'line-through text-stone-400' : 'text-[#2a1215]'
                   }`}
                 >
                   {p.text}
@@ -291,13 +319,13 @@ export const CockpitView: React.FC = () => {
               value={newPriority}
               onChange={(e) => setNewPriority(e.target.value)}
               placeholder="Adicionar prioridade"
-              className="flex-1 h-9 px-3 text-sm rounded-md border border-[#e6e4e8] bg-white focus:outline-none focus:border-[#8b1538]"
+              className="flex-1 h-9 px-3 text-sm rounded-md border border-[#2a1215] bg-white focus:outline-none focus:border-[#ff2e88]"
             />
             <button
               type="submit"
               disabled={!newPriority.trim()}
               aria-label="Adicionar"
-              className="h-9 w-9 flex items-center justify-center rounded-md border border-[#e6e4e8] text-stone-600 hover:text-[#8b1538] hover:border-stone-300 disabled:opacity-40"
+              className="h-9 w-9 flex items-center justify-center rounded-md border border-[#2a1215] text-stone-600 hover:text-[#c8102e] hover:border-stone-300 disabled:opacity-40"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -312,7 +340,7 @@ export const CockpitView: React.FC = () => {
                 <button
                   key={s.id}
                   onClick={() => addPriority(s.title, s.origin === 'faculdade' ? 'academico' : 'executivo')}
-                  className="max-w-full truncate h-7 px-2.5 rounded-full border border-[#e6e4e8] text-[13px] text-stone-700 hover:border-[#ead3da] hover:text-[#8b1538]"
+                  className="max-w-full truncate h-7 px-2.5 rounded-full border border-[#2a1215] text-[13px] text-stone-700 hover:border-[#e8a6be] hover:text-[#c8102e]"
                   title={`Adicionar "${s.title}" às prioridades`}
                 >
                   + {s.title}
@@ -338,14 +366,14 @@ export const CockpitView: React.FC = () => {
               )}
             </p>
           ) : (
-            <ol className="divide-y divide-[#e6e4e8]">
+            <ol className="divide-y divide-[#e8a6be]">
               {todayEvents.map((ev) => (
                 <li key={ev.id} className="flex gap-4 py-2.5 first:pt-0 last:pb-0">
                   <span className="w-24 shrink-0 text-sm text-stone-500 tabular-nums whitespace-nowrap">
                     {ev.time ? ev.time.replace(/\s*-\s*/, '–') : 'Dia todo'}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-sm font-medium text-[#1c1a1e]">{ev.title}</div>
+                    <div className="text-sm font-medium text-[#2a1215]">{ev.title}</div>
                     <div className="text-xs text-stone-500 flex items-center gap-1.5 mt-0.5">
                       <span>{ev.source}</span>
                       {ev.location && (
@@ -365,11 +393,11 @@ export const CockpitView: React.FC = () => {
 
         {currentBook && (
           <Panel title="Lendo agora" action={{ label: 'Leituras', onClick: () => setCurrentTab('livros') }}>
-            <div className="text-sm font-medium text-[#1c1a1e] leading-snug">{currentBook.title}</div>
+            <div className="text-sm font-medium text-[#2a1215] leading-snug">{currentBook.title}</div>
             <div className="text-xs text-stone-500 mt-0.5">{currentBook.author}</div>
             <div className="mt-3 flex items-center gap-3">
               <div className="flex-1 h-1.5 rounded-full bg-stone-100 overflow-hidden">
-                <div className="h-full bg-[#8b1538] rounded-full" style={{ width: `${bookProgress}%` }} />
+                <div className="h-full bg-[#c8102e] rounded-full" style={{ width: `${bookProgress}%` }} />
               </div>
               <span className="text-xs text-stone-500 tabular-nums">
                 {currentBook.currentPage}/{currentBook.totalPages}
@@ -391,11 +419,11 @@ export const CockpitView: React.FC = () => {
                 const days = calculateDaysLeft(b.date);
                 return (
                   <li key={b.id} className="flex items-start gap-3">
-                    <div className={`w-16 shrink-0 text-xs font-medium pt-0.5 ${days <= 2 ? 'text-[#8b1538]' : 'text-stone-500'}`}>
+                    <div className={`w-16 shrink-0 text-xs font-medium pt-0.5 ${days <= 2 ? 'text-[#c8102e]' : 'text-stone-500'}`}>
                       {days < 0 ? (b.renewal ? 'Renovou' : 'Atrasada') : relativeDays(days)}
                     </div>
                     <div className="min-w-0 flex-1 flex items-baseline justify-between gap-2">
-                      <span className="text-sm text-[#1c1a1e] leading-snug truncate">
+                      <span className="text-sm text-[#2a1215] leading-snug truncate">
                         {b.name}
                         {b.renewal && <span className="ml-1.5 text-xs text-stone-500">renovação</span>}
                       </span>
@@ -430,8 +458,8 @@ export const CockpitView: React.FC = () => {
                   className={cx(
                     'flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-[13px]',
                     originFilter === o.id
-                      ? 'border-[#ead3da] bg-[#f7ecef] text-[#6f0f2c]'
-                      : 'border-[#e6e4e8] text-stone-600 hover:border-stone-300',
+                      ? 'border-[#e8a6be] bg-[#ffb3d1] text-[#8a0b20]'
+                      : 'border-[#2a1215] text-stone-600 hover:border-stone-300',
                   )}
                 >
                   {o.dot && <span className={cx('w-1.5 h-1.5 rounded-full', o.dot)} />}
@@ -448,13 +476,13 @@ export const CockpitView: React.FC = () => {
                 <li key={d.id} className="group flex items-start gap-3">
                   <div
                     className={`w-16 shrink-0 text-xs font-medium pt-0.5 ${
-                      d.daysLeft <= 2 ? 'text-[#8b1538]' : 'text-stone-500'
+                      d.daysLeft <= 2 ? 'text-[#c8102e]' : 'text-stone-500'
                     }`}
                   >
                     {relativeDays(d.daysLeft)}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm text-[#1c1a1e] leading-snug">{d.title}</div>
+                    <div className="text-sm text-[#2a1215] leading-snug">{d.title}</div>
                     <div className="text-xs text-stone-500 mt-0.5 truncate flex items-center gap-1.5">
                       <span className={cx('w-1.5 h-1.5 rounded-full shrink-0', originOf(d.origin).dot)} aria-hidden />
                       {d.source} · {formatShortDate(d.date)}
@@ -491,7 +519,7 @@ export const CockpitView: React.FC = () => {
           {habits.length === 0 ? (
             <p className="text-sm text-stone-500">
               Nenhum hábito ainda.{' '}
-              <button onClick={() => setCurrentTab('rotina')} className="text-[#8b1538] hover:underline">
+              <button onClick={() => setCurrentTab('rotina')} className="text-[#c8102e] hover:underline">
                 Criar em Rotina
               </button>
             </p>
@@ -506,9 +534,9 @@ export const CockpitView: React.FC = () => {
                         type="checkbox"
                         checked={h.completed}
                         onChange={() => toggleHabit(h.id)}
-                        className="w-4 h-4 accent-[#8b1538] shrink-0"
+                        className="w-4 h-4 accent-[#ff2e88] shrink-0"
                       />
-                      <span className={`flex-1 min-w-0 text-sm leading-snug ${h.completed ? 'text-stone-500' : 'text-[#1c1a1e]'}`}>
+                      <span className={`flex-1 min-w-0 text-sm leading-snug ${h.completed ? 'text-stone-500' : 'text-[#2a1215]'}`}>
                         {h.name}
                       </span>
                       <span
@@ -521,7 +549,7 @@ export const CockpitView: React.FC = () => {
                             key={d}
                             className={cx(
                               'w-1.5 h-3 rounded-sm',
-                              done.has(d) ? 'bg-[#8b1538]' : 'bg-stone-200',
+                              done.has(d) ? 'bg-[#c8102e]' : 'bg-stone-200',
                               d === today && !done.has(d) && 'ring-1 ring-stone-300 bg-white',
                             )}
                           />
@@ -565,7 +593,7 @@ export const CockpitView: React.FC = () => {
                   <dt className="text-xs text-stone-500">Saldo</dt>
                   <dd
                     className={`text-sm font-medium tabular-nums mt-0.5 ${
-                      finance.current.balance < 0 ? 'text-[#8b1538]' : 'text-emerald-700'
+                      finance.current.balance < 0 ? 'text-[#c8102e]' : 'text-emerald-700'
                     }`}
                   >
                     {BRL.format(finance.current.balance)}
@@ -583,6 +611,7 @@ export const CockpitView: React.FC = () => {
         </Panel>
       </div>
     </div>
+    </div>
   );
 };
 
@@ -592,7 +621,7 @@ const NewDeadlineForm: React.FC<{ onSave: (d: { title: string; date: string; ori
   const [title, setTitle] = useState('');
   const [date, setDate] = useState(todayISO);
   const [origin, setOrigin] = useState<DeadlineOrigin>('estagio');
-  const field = 'h-9 px-2.5 text-sm rounded-md border border-[#e6e4e8] bg-white focus:outline-none focus:border-[#8b1538]';
+  const field = 'h-9 px-2.5 text-sm rounded-md border border-[#2a1215] bg-white focus:outline-none focus:border-[#ff2e88]';
   return (
     <form
       onSubmit={(e) => {
@@ -621,7 +650,7 @@ const NewDeadlineForm: React.FC<{ onSave: (d: { title: string; date: string; ori
         <button
           type="submit"
           disabled={!title.trim()}
-          className="h-9 px-3 rounded-md bg-[#8b1538] hover:bg-[#6f0f2c] text-white text-sm font-medium disabled:opacity-50"
+          className="h-9 px-3 rounded-md bg-[#c8102e] hover:bg-[#a00d25] text-white text-sm font-medium disabled:opacity-50"
         >
           Salvar
         </button>

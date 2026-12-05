@@ -8,13 +8,13 @@ import React from 'react';
 interface CrestProps {
   className?: string;
   size?: number;
-  color?: string; // default #8b1538
+  color?: string; // default #c8102e
 }
 
 export const LdsCrest: React.FC<CrestProps> = ({
   className = '',
   size = 40,
-  color = '#8b1538'
+  color = '#c8102e'
 }) => {
   return (
     <svg
@@ -74,9 +74,9 @@ export const LdsLogo: React.FC<LogoProps> = ({
   light = false,
   withSubtitle = true
 }) => {
-  const crestColor = light ? '#f6f5f7' : '#8b1538';
-  const textColor = light ? 'text-[#f6f5f7]' : 'text-[#8b1538]';
-  const subtextColor = light ? 'text-[#f6f5f7]/80' : 'text-[#625d66]';
+  const crestColor = light ? '#ffe4ee' : '#c8102e';
+  const textColor = light ? 'text-[#ffe4ee]' : 'text-[#c8102e]';
+  const subtextColor = light ? 'text-[#ffe4ee]/80' : 'text-[#6b3a44]';
   const crestSize = size === 'sm' ? 28 : size === 'md' ? 36 : size === 'lg' ? 48 : 64;
 
   return (
@@ -89,7 +89,7 @@ export const LdsLogo: React.FC<LogoProps> = ({
               size === 'sm' ? 'text-xl' : size === 'md' ? 'text-2xl' : size === 'lg' ? 'text-3xl' : 'text-4xl'
             }`}
           >
-            LDS<span className="text-[#625d66] mx-0.5">·</span>FDR
+            LDS<span className="text-[#6b3a44] mx-0.5">·</span>FDR
           </span>
         </div>
         {withSubtitle && size !== 'sm' && (

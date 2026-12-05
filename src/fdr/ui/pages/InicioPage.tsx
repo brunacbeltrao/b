@@ -46,7 +46,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs">
-            <div className="bg-white p-3 rounded-xl border border-[#e6e4e8] shadow-2xs flex items-center gap-2">
+            <div className="bg-white p-3 rounded-xl border border-[#2a1215] shadow-2xs flex items-center gap-2">
               <Calendar className="w-3.5 h-3.5 text-stone-400" />
               <div>
                 <span className="text-xs text-stone-400 block font-semibold">
@@ -57,7 +57,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
                 </span>
               </div>
             </div>
-            <div className="bg-white p-3 rounded-xl border border-[#e6e4e8] shadow-2xs flex items-center gap-2">
+            <div className="bg-white p-3 rounded-xl border border-[#2a1215] shadow-2xs flex items-center gap-2">
               <GraduationCap className="w-3.5 h-3.5 text-emerald-700" />
               <div>
                 <span className="text-xs text-stone-400 block font-semibold">
@@ -76,7 +76,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <button
           onClick={() => aoMudarAba('hoje')}
-          className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs text-left hover:border-stone-300 transition-all group cursor-pointer flex items-center justify-between gap-3"
+          className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs text-left hover:border-stone-300 transition-all group cursor-pointer flex items-center justify-between gap-3"
         >
           <div className="space-y-1">
             <span className="text-xs font-medium text-emerald-800 block">Ação Diária</span>
@@ -91,7 +91,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
         </button>
         <button
           onClick={() => aoMudarAba('estudos')}
-          className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs text-left hover:border-stone-300 transition-all group cursor-pointer flex items-center justify-between gap-3"
+          className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs text-left hover:border-stone-300 transition-all group cursor-pointer flex items-center justify-between gap-3"
         >
           <div className="space-y-1">
             <span className="text-xs font-medium text-emerald-800 block">Para Estudar Melhor</span>
@@ -182,7 +182,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
       {alertas.length > 0 && (
         <section className="space-y-2">
           <span className="text-xs font-medium text-stone-400 block">Pontos de Atenção</span>
-          <div className="bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs divide-y divide-[#e6e4e8]">
+          <div className="bg-white rounded-2xl border border-[#2a1215] shadow-2xs divide-y divide-[#e8a6be]">
             {alertas.map((a) => (
               <div
                 key={a.id}
@@ -213,8 +213,8 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
 
       {/* Duas Colunas: Progresso por Categoria & Disciplinas em Curso */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#e6e4e8]">
+        <div className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#2a1215]">
             <div>
               <span className="text-xs font-medium text-stone-400 block">Carga Horária</span>
               <h3 className="font-bold text-stone-900 text-sm">
@@ -232,7 +232,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
               atual={progresso.obrigatorias.atual}
               total={progresso.obrigatorias.total}
               porcentagem={progresso.obrigatorias.porcentagem}
-              corBarra="bg-[#8b1538]"
+              corBarra="bg-[#c8102e]"
             />
             <ProgressBar
               titulo="Eletivas do Perfil"
@@ -240,7 +240,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
               atual={progresso.eletivasPerfil.atual}
               total={progresso.eletivasPerfil.total}
               porcentagem={progresso.eletivasPerfil.porcentagem}
-              corBarra="bg-[#8b1538]"
+              corBarra="bg-[#c8102e]"
             />
             <ProgressBar
               titulo="Eletivas Livres"
@@ -248,7 +248,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
               atual={progresso.eletivasLivres.atual}
               total={progresso.eletivasLivres.total}
               porcentagem={progresso.eletivasLivres.porcentagem}
-              corBarra="bg-[#625d66]"
+              corBarra="bg-[#6b3a44]"
             />
             <ProgressBar
               titulo="Atividades Complementares"
@@ -261,9 +261,9 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
           </div>
         </div>
 
-        <div className="p-5 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs flex flex-col justify-between space-y-4">
+        <div className="p-5 bg-white rounded-2xl border border-[#2a1215] shadow-2xs flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-[#e6e4e8]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#2a1215]">
               <div>
                 <span className="text-xs font-medium text-stone-400 block">Semestre {store.perfil.periodoAtual}</span>
                 <h3 className="font-bold text-stone-900 text-sm flex items-center gap-2">
@@ -281,7 +281,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
                 <ArrowRight className="w-3.5 h-3.5 ml-1 inline" />
               </Button>
             </div>
-            <div className="mt-3 divide-y divide-[#e6e4e8]">
+            <div className="mt-3 divide-y divide-[#e8a6be]">
               {matriculadas.map(({ tentativa, componente }) => {
                 const topicos = store.topicos.filter((t) => t.tentativaId === tentativa.id);
                 const concluidos = topicos.filter((t) => t.concluido).length;
@@ -305,7 +305,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
                         {componente.ch}h • {concluidos}/{topicos.length} tópicos concluídos ({pct}%)
                       </p>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded-md font-semibold bg-[#f6f5f7] text-stone-600 border border-[#e6e4e8]">
+                    <span className="text-[10px] px-2 py-0.5 rounded-md font-semibold bg-[#ffe4ee] text-stone-600 border border-[#2a1215]">
                       MATR
                     </span>
                   </div>
@@ -313,7 +313,7 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
               })}
             </div>
           </div>
-          <div className="pt-3 border-t border-[#e6e4e8] flex items-center justify-between text-xs text-stone-400">
+          <div className="pt-3 border-t border-[#2a1215] flex items-center justify-between text-xs text-stone-400">
             <span>Acompanhe provas, faltas e guias de estudo</span>
             <Button
               variant="link"
@@ -326,8 +326,8 @@ export const InicioPage: React.FC<InicioPageProps> = ({ aoMudarAba }) => {
       </div>
 
       {/* Gráfico de Evolução CR e MC */}
-      <section className="p-5 sm:p-6 bg-white rounded-2xl border border-[#e6e4e8] shadow-2xs space-y-3">
-        <div className="pb-3 border-b border-[#e6e4e8]">
+      <section className="p-5 sm:p-6 bg-white rounded-2xl border border-[#2a1215] shadow-2xs space-y-3">
+        <div className="pb-3 border-b border-[#2a1215]">
           <span className="text-xs font-medium text-stone-400 block">Histórico</span>
           <h3 className="font-bold text-stone-900 text-sm">
             Evolução Semestral do CR e da MC
