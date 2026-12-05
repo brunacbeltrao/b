@@ -10,7 +10,9 @@ export type NavigationTab =
   | 'revisao'
   | 'carreira'
   | 'diario'
-  | 'documentos';
+  | 'documentos'
+  | 'metas'
+  | 'desejos';
 
 export interface PriorityItem {
   id: string;

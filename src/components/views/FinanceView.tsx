@@ -7,10 +7,9 @@ import { Modal } from '../../fdr/ui/components/Modal';
 import { BRL, Button, EmptyState, Input, Label, PageActions, Panel, SectionTabs, Segmented, Select, cx } from '../ui';
 import { BillsSection } from './BillsSection';
 import { SubscriptionsSection } from './SubscriptionsSection';
-import { WishlistSection } from './WishlistSection';
 
-type FinanceSection = 'lancamentos' | 'contas' | 'assinaturas' | 'desejos';
-const FINANCE_SECTIONS: FinanceSection[] = ['lancamentos', 'contas', 'assinaturas', 'desejos'];
+type FinanceSection = 'lancamentos' | 'contas' | 'assinaturas';
+const FINANCE_SECTIONS: FinanceSection[] = ['lancamentos', 'contas', 'assinaturas'];
 
 const EXPENSE_CATEGORIES = [
   'Alimentação',
@@ -75,12 +74,10 @@ export const FinanceView: React.FC = () => {
           { id: 'lancamentos', label: 'Lançamentos' },
           { id: 'contas', label: 'Contas a pagar' },
           { id: 'assinaturas', label: 'Assinaturas' },
-          { id: 'desejos', label: 'Lista de desejos' },
         ]}
       />
       {section === 'contas' && <BillsSection />}
       {section === 'assinaturas' && <SubscriptionsSection />}
-      {section === 'desejos' && <WishlistSection />}
       {section === 'lancamentos' && <TransactionsSection />}
     </div>
   );

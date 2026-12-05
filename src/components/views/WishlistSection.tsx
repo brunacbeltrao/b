@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ExternalLink, Plus } from 'lucide-react';
+import { ExternalLink, Plus, ShoppingBag } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Modal } from '../../fdr/ui/components/Modal';
 import { useBills } from '../../bills/api';
@@ -17,7 +17,21 @@ export interface Desejo extends BaseRecord {
   status: 'quero' | 'comprado' | 'desisti';
   boughtOn?: string;
   notes?: string;
+  /** Link de uma foto do produto, mostrada como polaroid */
+  image?: string;
+  category?: Categoria;
 }
+
+export type Categoria = 'roupa' | 'beleza' | 'livros' | 'casa' | 'tech' | 'experiencia' | 'outros';
+const CATEGORY_LABEL: Record<Categoria, string> = {
+  roupa: 'roupa e acessórios',
+  beleza: 'beleza',
+  livros: 'livros',
+  casa: 'casa',
+  tech: 'tech',
+  experiencia: 'viagens e experiências',
+  outros: 'outros',
+};
 
 const PRIORITY_LABEL: Record<Desejo['priority'], string> = { alta: 'Alta', media: 'Média', baixa: 'Baixa' };
 const PRIORITY_ORDER: Record<Desejo['priority'], number> = { alta: 0, media: 1, baixa: 2 };
@@ -33,6 +47,7 @@ export const WishlistSection: React.FC = () => {
   const { bills } = useBills();
   const { items, loading, error, save, remove } = useRecords<Desejo>('desejo');
   const [editing, setEditing] = useState<Desejo | null>(null);
+  const [category, setCategory] = useState<Categoria | 'todas'>('todas');
   const today = todayLocal();
   const month = today.slice(0, 7);
 
@@ -56,6 +71,8 @@ export const WishlistSection: React.FC = () => {
     .filter((d) => d.status === 'quero')
     .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority] || (a.price || 0) - (b.price || 0));
   const done = items.filter((d) => d.status !== 'quero');
+  const usedCategories = (Object.keys(CATEGORY_LABEL) as Categoria[]).filter((c) => wanted.some((d) => d.category === c));
+  const shown = wanted.filter((d) => category === 'todas' || d.category === category);
   const wantedTotal = wanted.reduce((s, d) => s + (d.targetPrice || d.price || 0), 0);
 
   const verdict = (d: Desejo) => {
@@ -73,15 +90,15 @@ export const WishlistSection: React.FC = () => {
   return (
     <div>
       <Panel className="mb-5" bodyClassName="!p-0">
-        <dl className="grid grid-cols-3 divide-x divide-[#e8a6be]">
+        <dl className="grid grid-cols-1 sm:grid-cols-3 divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-[#2a1215]">
           {[
             { label: 'Livre este mês', value: money.free, hint: money.openBills ? `já descontando ${BRL.format(money.openBills)} em contas` : undefined },
             { label: 'Sobra média por mês', value: money.avgSurplus, hint: 'últimos 3 meses' },
-            { label: 'Lista de desejos', value: wantedTotal, hint: `${wanted.length} ${wanted.length === 1 ? 'item' : 'itens'}` },
+            { label: 'Tudo da wishlist', value: wantedTotal, hint: `${wanted.length} ${wanted.length === 1 ? 'item' : 'itens'}` },
           ].map((s) => (
             <div key={s.label} className="px-4 sm:px-5 py-4 min-w-0">
-              <dt className="text-xs sm:text-[13px] text-stone-500">{s.label}</dt>
-              <dd className={cx('mt-1 text-base sm:text-xl font-semibold tabular-nums', s.value < 0 ? 'text-[#c8102e]' : 'text-[#2a1215]')}>
+              <dt className="zine-label !text-[10px] text-stone-500">{s.label}</dt>
+              <dd className={cx('mt-1 text-lg sm:text-[28px] font-extrabold tracking-tight tabular-nums', s.value < 0 ? 'text-[#c8102e]' : 'text-[#2a1215]')}>
                 {BRL.format(s.value)}
               </dd>
               {s.hint && <div className="text-xs text-stone-500 mt-0.5 truncate">{s.hint}</div>}
@@ -111,42 +128,78 @@ export const WishlistSection: React.FC = () => {
           <p className="text-sm text-amber-800">{error}</p>
         </Panel>
       ) : (
-        <div className="space-y-5">
-          <Panel title="Quero comprar" meta={wanted.length || undefined} bodyClassName="!pt-0">
-            {wanted.length === 0 ? (
-              <EmptyState>Anote o que você quer comprar e o preço. O app diz quando cabe no mês.</EmptyState>
-            ) : (
-              <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
-                {wanted.map((d) => {
-                  const v = verdict(d);
-                  return (
-                    <li key={d.id} className="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 py-3">
-                      <button onClick={() => setEditing(d)} className="min-w-0 flex-1 text-left">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium text-[#2a1215] truncate">{d.name}</span>
-                          {d.priority === 'alta' && <Tag tone="brand">prioridade</Tag>}
+        <div className="space-y-6">
+          <div className="flex flex-wrap gap-2">
+            {(['todas', ...usedCategories] as const).map((c) => (
+              <button
+                key={c}
+                onClick={() => setCategory(c)}
+                className={cx(
+                  'h-8 px-3 rounded-full border-2 border-[#2a1215] text-[13px] lowercase transition-all',
+                  category === c ? 'bg-[#2a1215] text-[#ffb3d1] font-bold shadow-[2px_2px_0_0_#ff2e88]' : 'bg-white hover:bg-[#ffb3d1]',
+                )}
+              >
+                {c === 'todas' ? 'tudo' : CATEGORY_LABEL[c]}
+              </button>
+            ))}
+          </div>
+
+          {shown.length === 0 ? (
+            <Panel>
+              <EmptyState>anota o que você quer e quanto custa. o app diz quando cabe no mês.</EmptyState>
+            </Panel>
+          ) : (
+            <ul className="grid gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
+              {shown.map((d, i) => {
+                const v = verdict(d);
+                return (
+                  <li
+                    key={d.id}
+                    className={cx(
+                      'relative bg-[#fff8f0] border-2 border-[#2a1215] shadow-[5px_5px_0_0_#2a1215] p-3 pb-4 flex flex-col transition-transform hover:rotate-0 hover:-translate-y-1',
+                      i % 3 === 0 ? '-rotate-1' : i % 3 === 1 ? 'rotate-1' : '-rotate-[0.5deg]',
+                    )}
+                  >
+                    <span aria-hidden="true" className="tape -top-3 left-1/2 -ml-[42px] rotate-[-3deg]" />
+                    <div className="relative">
+                      <button onClick={() => setEditing(d)} className="block w-full text-left" aria-label={`Editar ${d.name}`}>
+                        <div className="aspect-square w-full border-2 border-[#2a1215] bg-[#ffb3d1] overflow-hidden flex items-center justify-center">
+                          {d.image ? (
+                            <img src={d.image} alt="" loading="lazy" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                          ) : (
+                            <span className="font-extrabold text-[72px] leading-none tracking-tighter text-[#ff2e88] [text-shadow:3px_3px_0_#2a1215]">
+                              {d.name.trim().charAt(0).toLowerCase() || '✦'}
+                            </span>
+                          )}
                         </div>
-                        {v && <div className={cx('text-xs mt-0.5', v.tone === 'success' ? 'text-emerald-700' : v.tone === 'warning' ? 'text-amber-800' : 'text-stone-500')}>{v.text}</div>}
                       </button>
-                      <div className="text-right shrink-0">
-                        <div className="text-sm font-medium tabular-nums">{d.price ? BRL.format(d.price) : '—'}</div>
-                        {d.targetPrice && d.targetPrice !== d.price && (
-                          <div className="text-xs text-stone-500 tabular-nums">alvo {BRL.format(d.targetPrice)}</div>
-                        )}
+                      {d.priority === 'alta' && <span className="sticker sticker--pink absolute top-2 left-2 -rotate-6">quero muito</span>}
+                      <span className="sticker absolute -bottom-3 right-2 rotate-6 !text-[13px] tabular-nums">
+                        {d.price ? BRL.format(d.price) : 'sem preço'}
+                      </span>
+                    </div>
+                    <div className="mt-3 flex-1">
+                      <div className="font-hand text-[26px] leading-[1.05] text-[#2a1215] pt-2">{d.name}</div>
+                      <div className="zine-label text-[#6b3a44] mt-1">
+                        {d.category ? CATEGORY_LABEL[d.category] : 'sem categoria'}
+                        {d.targetPrice && d.targetPrice !== d.price ? ` · pagaria até ${BRL.format(d.targetPrice)}` : ''}
                       </div>
-                      {d.link && (
-                        <a
-                          href={d.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label="Abrir link"
-                          className="h-8 w-8 inline-flex items-center justify-center rounded-md text-stone-500 hover:text-[#2a1215] hover:bg-stone-100"
+                      {v && (
+                        <div
+                          className={cx(
+                            'text-[13px] mt-1.5 font-semibold',
+                            v.tone === 'success' ? 'text-emerald-700' : v.tone === 'warning' ? 'text-[#c8102e]' : 'text-[#6b3a44]',
+                          )}
                         >
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
+                          {v.text}
+                        </div>
                       )}
+                    </div>
+                    <div className="mt-3 flex items-center gap-2">
                       <Button
                         size="sm"
+                        variant="primary"
+                        icon={ShoppingBag}
                         onClick={async () => {
                           const paid = d.targetPrice || d.price;
                           await save({ ...d, status: 'comprado', boughtOn: today });
@@ -158,18 +211,29 @@ export const WishlistSection: React.FC = () => {
                               category: 'Outros',
                               date: today,
                               paymentMethod: 'cartao',
-                              notes: 'Lista de desejos',
+                              notes: 'Wishlist',
                             });
                         }}
                       >
                         Comprei
                       </Button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </Panel>
+                      {d.link && (
+                        <a
+                          href={d.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Abrir link de ${d.name}`}
+                          className="h-8 w-8 inline-flex items-center justify-center rounded-full border-2 border-[#2a1215] bg-white hover:bg-[#d9f45a]"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
           {done.length > 0 && (
             <Panel title="Comprados e desistências" meta={done.length} bodyClassName="!pt-0">
               <ul className="divide-y divide-[#e8a6be] border-t border-[#2a1215]">
@@ -270,8 +334,25 @@ const WishModal: React.FC<{
             </Select>
           </div>
         </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <Label htmlFor="w-cat">Categoria</Label>
+            <Select id="w-cat" value={draft.category || ''} onChange={(e) => set({ category: (e.target.value || undefined) as Categoria | undefined })}>
+              <option value="">Sem categoria</option>
+              {Object.entries(CATEGORY_LABEL).map(([v, l]) => (
+                <option key={v} value={v}>
+                  {l}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="w-img">Foto (link da imagem)</Label>
+            <Input id="w-img" type="url" value={draft.image || ''} onChange={(e) => set({ image: e.target.value || undefined })} placeholder="https://…jpg" />
+          </div>
+        </div>
         <div>
-          <Label htmlFor="w-link">Link</Label>
+          <Label htmlFor="w-link">Link da loja</Label>
           <Input id="w-link" type="url" value={draft.link || ''} onChange={(e) => set({ link: e.target.value || undefined })} placeholder="https://" />
         </div>
         <div>

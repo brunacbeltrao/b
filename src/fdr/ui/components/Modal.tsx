@@ -39,17 +39,18 @@ export const Modal: React.FC<ModalProps> = ({
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
       <div
-        className="fixed inset-0 bg-stone-900/40"
+        className="fixed inset-0 bg-[#2a1215]/50"
         onClick={aoFechar}
       />
       <div
         role="dialog"
         aria-modal="true"
-        className={`relative bg-white text-stone-900 rounded-xl shadow-2xl w-full ${larguraMaxima} my-auto max-h-[92dvh] flex flex-col z-10 overflow-hidden`}
+        className={`relative bg-white text-stone-900 rounded-xl border-2 border-[#2a1215] shadow-[8px_8px_0_0_#2a1215] w-full ${larguraMaxima} my-auto max-h-[92dvh] flex flex-col z-10 overflow-hidden`}
       >
-        <div className="px-5 pt-5 pb-3 flex items-start justify-between gap-4">
+        <div aria-hidden="true" className="checker h-3 border-b-2 border-[#2a1215] shrink-0" />
+        <div className="px-5 pt-4 pb-3 flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-base font-semibold text-stone-900 leading-tight">
+            <h3 className="text-[22px] font-extrabold tracking-tight lowercase text-stone-900 leading-tight">
               {titulo}
             </h3>
             {subtitulo && (
@@ -60,7 +61,7 @@ export const Modal: React.FC<ModalProps> = ({
           </div>
           <button
             onClick={aoFechar}
-            className="p-1 rounded-md text-stone-400 hover:text-stone-700 hover:bg-stone-200/50 transition-colors cursor-pointer"
+            className="p-1.5 rounded-full border-2 border-[#2a1215] text-[#2a1215] hover:bg-[#d9f45a] transition-colors cursor-pointer"
             title="Fechar"
             aria-label="Fechar"
           >
