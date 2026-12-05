@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Cloud, CloudCheck, CloudOff, CloudAlert, RefreshCw } from 'lucide-react';
 import { Modal } from '../fdr/ui/components/Modal';
-import { logout } from '../auth/session';
+import { isDemo, logout } from '../auth/session';
 import { GOOGLE_CONNECT_URL, disconnectGoogle, useGoogleStatus } from '../google/api';
 import {
   SyncStatus,
@@ -41,6 +41,7 @@ export const SyncButton: React.FC = () => {
   useEffect(() => subscribeSyncStatus(setStatus), []);
 
   const configured = isSyncConfigured();
+  if (isDemo()) return null;
   const Icon =
     status === 'synced' ? CloudCheck : status === 'off' ? CloudOff : status === 'syncing' ? Cloud : CloudAlert;
   const tone =

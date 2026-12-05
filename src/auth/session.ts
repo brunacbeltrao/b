@@ -3,6 +3,8 @@
 import { initCloudSync, migrateLegacyPassword, setSyncAuthenticated, disconnect } from '../sync/cloudSync';
 
 const SEEN_KEY = 'bruna_os_authed';
+// Demo mode: anyone can browse the app with the example data; the server's data stays behind the login
+const DEMO_KEY = 'bruna_os_demo';
 
 export type BootResult = 'app' | 'login';
 export type LoginResult = 'ok' | 'invalid' | 'throttled' | 'offline';
@@ -22,6 +24,44 @@ function seenBefore(): boolean {
   } catch {
     return false;
   }
+}
+
+function demoRequested(): boolean {
+  try {
+    if (new URLSearchParams(window.location.search).has('demo')) return true;
+    return sessionStorage.getItem(DEMO_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function isDemo(): boolean {
+  try {
+    return sessionStorage.getItem(DEMO_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/** Opens the app with the example data stored only in this browser. Nothing is read from or sent to the server. */
+export function enterDemo() {
+  try {
+    sessionStorage.setItem(DEMO_KEY, '1');
+  } catch {
+    // private mode: demo still works for this page load
+  }
+  setSyncAuthenticated(false);
+}
+
+export function leaveDemo() {
+  try {
+    sessionStorage.removeItem(DEMO_KEY);
+  } catch {
+    // nothing to clear
+  }
+  const url = new URL(window.location.href);
+  url.searchParams.delete('demo');
+  window.location.replace(url.pathname + url.search + url.hash);
 }
 
 async function fetchSession(): Promise<{ configured: boolean; authenticated: boolean } | null> {
@@ -51,6 +91,10 @@ export async function boot(): Promise<BootResult> {
   }
   if (!session.authenticated) {
     remember(false);
+    if (demoRequested()) {
+      enterDemo();
+      return 'app';
+    }
     return 'login';
   }
   remember(true);
