@@ -8,13 +8,13 @@ import React from 'react';
 interface CrestProps {
   className?: string;
   size?: number;
-  color?: string; // default #A7002F
+  color?: string; // default #c8102e
 }
 
 export const LdsCrest: React.FC<CrestProps> = ({
   className = '',
   size = 40,
-  color = '#A7002F'
+  color = '#c8102e'
 }) => {
   return (
     <svg
@@ -74,9 +74,9 @@ export const LdsLogo: React.FC<LogoProps> = ({
   light = false,
   withSubtitle = true
 }) => {
-  const crestColor = light ? '#FAF5EA' : '#A7002F';
-  const textColor = light ? 'text-[#FAF5EA]' : 'text-[#A7002F]';
-  const subtextColor = light ? 'text-[#FAF5EA]/80' : 'text-[#6B5D4F]';
+  const crestColor = light ? '#ffe4ee' : '#c8102e';
+  const textColor = light ? 'text-[#ffe4ee]' : 'text-[#c8102e]';
+  const subtextColor = light ? 'text-[#ffe4ee]/80' : 'text-[#6b3a44]';
   const crestSize = size === 'sm' ? 28 : size === 'md' ? 36 : size === 'lg' ? 48 : 64;
 
   return (
@@ -85,16 +85,16 @@ export const LdsLogo: React.FC<LogoProps> = ({
       <div className="flex flex-col">
         <div className="flex items-center tracking-tight">
           <span
-            className={`font-['Cormorant_Garamond',serif] font-bold leading-none ${textColor} ${
+            className={`font-serif-title font-bold leading-none ${textColor} ${
               size === 'sm' ? 'text-xl' : size === 'md' ? 'text-2xl' : size === 'lg' ? 'text-3xl' : 'text-4xl'
             }`}
           >
-            LDS<span className="text-[#A9832E] mx-0.5">·</span>FDR
+            LDS<span className="text-[#6b3a44] mx-0.5">·</span>FDR
           </span>
         </div>
         {withSubtitle && size !== 'sm' && (
           <span
-            className={`eyebrow-lds text-[9px] sm:text-[10px] uppercase font-medium tracking-[0.14em] mt-1 ${subtextColor}`}
+            className={`eyebrow-lds text-xs sm:text-xs font-medium tracking-[0.14em] mt-1 ${subtextColor}`}
           >
             Direito Societário & Mercado de Capitais • FDR
           </span>

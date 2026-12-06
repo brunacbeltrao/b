@@ -51,23 +51,23 @@ export const IndicesChart: React.FC<IndicesChartProps> = ({ pontos }) => {
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-4 text-xs">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#3b628a] inline-block" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#6b3a44] inline-block" />
             <span className="text-stone-500">CR (Coeficiente de Rendimento)</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#8b1538] inline-block" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#c8102e] inline-block" />
             <span className="text-stone-900 font-semibold">MC (Média de Conclusão)</span>
           </div>
         </div>
         {pontoAtivo ? (
-          <div className="text-xs bg-[#faf8f5] text-stone-800 px-2.5 py-1 rounded-lg flex items-center gap-3 font-mono border border-[#ece8e1]">
+          <div className="text-xs bg-[#ffe4ee] text-stone-800 px-2.5 py-1 rounded-lg flex items-center gap-3 font-mono border border-[#2a1215]">
             <span className="font-semibold text-stone-900">
               {pontoAtivo.semestre}:
             </span>
             <span className="text-stone-500">
               CR {pontoAtivo.cr.toFixed(2)}
             </span>
-            <span className="text-[#8b1538] font-bold">
+            <span className="text-[#c8102e] font-bold">
               MC {pontoAtivo.mc.toFixed(2)}
             </span>
             <span className="text-stone-400">({pontoAtivo.chAcumulada}h)</span>
@@ -108,7 +108,7 @@ export const IndicesChart: React.FC<IndicesChartProps> = ({ pontos }) => {
           {/* Linha do CR */}
           <polyline
             fill="none"
-            stroke="#3b628a"
+            stroke="#6b3a44"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -117,7 +117,7 @@ export const IndicesChart: React.FC<IndicesChartProps> = ({ pontos }) => {
           {/* Linha da MC */}
           <polyline
             fill="none"
-            stroke="#8b1538"
+            stroke="#c8102e"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -141,7 +141,7 @@ export const IndicesChart: React.FC<IndicesChartProps> = ({ pontos }) => {
                   y1={paddingTop}
                   x2={cx}
                   y2={height - paddingBottom}
-                  stroke={isHovered ? '#8b1538' : 'transparent'}
+                  stroke={isHovered ? '#c8102e' : 'transparent'}
                   strokeDasharray="2 2"
                   className="transition-colors"
                 />
@@ -149,7 +149,7 @@ export const IndicesChart: React.FC<IndicesChartProps> = ({ pontos }) => {
                   cx={cx}
                   cy={cyCr}
                   r={isHovered ? 5 : 3.5}
-                  fill="#3b628a"
+                  fill="#6b3a44"
                   stroke="#ffffff"
                   strokeWidth="1.5"
                   className="transition-all"
@@ -158,7 +158,7 @@ export const IndicesChart: React.FC<IndicesChartProps> = ({ pontos }) => {
                   cx={cx}
                   cy={cyMc}
                   r={isHovered ? 6 : 4}
-                  fill="#8b1538"
+                  fill="#c8102e"
                   stroke="#ffffff"
                   strokeWidth="1.5"
                   className="transition-all"

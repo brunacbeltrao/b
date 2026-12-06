@@ -59,32 +59,32 @@ export const ConductCodeModal: React.FC<ConductCodeModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-[#FAF5EA] border border-[#A7002F]/40 rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div className="bg-[#ffe4ee] border border-[#ff2e88]/40 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-6 bg-[#5C0A22] text-[#FAF5EA] flex items-center justify-between border-b border-[#A7002F]">
+        <div className="p-6 bg-white text-[#2a1215] border-b border-[#2a1215] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <LdsCrest size={32} color="#FAF5EA" />
+            <LdsCrest size={32} color="#ffe4ee" />
             <div>
-              <div className="eyebrow-lds text-[#FAF5EA]/80 text-[10px] tracking-widest uppercase">
+              <div className="eyebrow-lds text-stone-500 text-xs">
                 ESTATUTO & REGIMENTO INTERNO
               </div>
-              <h2 className="font-['Cormorant_Garamond',serif] text-2xl font-bold text-white leading-tight">
+              <h2 className="font-serif-title text-2xl font-semibold text-[#2a1215] leading-tight">
                 Código de Conduta da LDS FDR
               </h2>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-white/80 hover:text-white p-1 rounded-full hover:bg-white/10 cursor-pointer"
+            className="text-stone-500 hover:text-[#2a1215] p-1 rounded-full hover:bg-stone-100 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto space-y-4 font-['Source_Serif_4',serif] text-sm text-[#211A15]">
-          <div className="p-4 bg-[#F4EDE0] border-l-4 border-[#A7002F] rounded-r-2xl text-xs font-['Inter',sans-serif] text-[#6B5D4F] leading-relaxed">
-            <span className="font-bold text-[#A7002F]">Normas de Convivência: </span>
+        <div className="p-6 overflow-y-auto space-y-4 text-sm text-[#2a1215]">
+          <div className="p-4 bg-[#ffe4ee] border-[#ff2e88] rounded-xl text-xs text-[#6b3a44] leading-relaxed">
+            <span className="font-bold text-[#c8102e]">Normas de Convivência: </span>
             O presente regramento vincula todos os pesquisadores, membros efetivos e membros do período de ingresso durante as atividades do Grupo de Estudos e projetos extraordinários da entidade.
           </div>
 
@@ -92,17 +92,17 @@ export const ConductCodeModal: React.FC<ConductCodeModalProps> = ({
             {rules.map((rule, idx) => (
               <div
                 key={idx}
-                className="p-4 bg-white border border-[#E5DBCA] rounded-2xl shadow-xs space-y-1.5"
+                className="p-4 bg-white border border-[#2a1215] rounded-2xl shadow-xs space-y-1.5"
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold font-['Inter',sans-serif] text-[#A7002F] bg-[#FAF5EA] px-2 py-0.5 rounded-full border border-[#A9832E]/30">
+                  <span className="text-[11px] font-bold text-[#c8102e] bg-[#ffe4ee] px-2 py-0.5 rounded-full border border-[#6b3a44]/30">
                     Art. {idx + 1}
                   </span>
-                  <h4 className="font-['Cormorant_Garamond',serif] font-bold text-[#211A15] text-base">
+                  <h4 className="font-serif-title font-semibold text-[#2a1215] text-base">
                     {rule.title}
                   </h4>
                 </div>
-                <p className="text-xs text-[#211A15] leading-relaxed">
+                <p className="text-xs text-[#2a1215] leading-relaxed">
                   {rule.desc}
                 </p>
               </div>
@@ -111,11 +111,11 @@ export const ConductCodeModal: React.FC<ConductCodeModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-[#F4EDE0] border-t border-[#E5DBCA] flex items-center justify-between text-xs text-[#6B5D4F] font-['Inter',sans-serif]">
+        <div className="p-4 bg-[#ffe4ee] border-t border-[#2a1215] flex items-center justify-between text-xs text-[#6b3a44]">
           <span>Faculdade de Direito do Recife • Praça Adolfo Cirne, Recife/PE</span>
           <button
             onClick={onClose}
-            className="px-5 py-2 text-xs font-semibold text-white bg-[#A7002F] hover:bg-[#5C0A22] rounded-full cursor-pointer shadow-xs"
+            className="px-5 py-2 text-xs font-semibold text-white bg-[#c8102e] hover:bg-[#a00d25] rounded-full cursor-pointer shadow-xs"
           >
             Compreendido
           </button>

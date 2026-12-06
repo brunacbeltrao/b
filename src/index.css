@@ -1,88 +1,455 @@
 @import "tailwindcss";
 
+/*
+ * Bruna OS design tokens — estética "Retrospectiva 2026 das Amigas":
+ * zine maximalista y2k em rosa choque, cereja e cacau, com lima ácido de tempero.
+ * Cards de papel com contorno cacau e sombra dura, stickers em pílula, xadrez da marca.
+ * Os tons do Tailwind usados nas telas são remapeados aqui para a mesma paleta.
+ */
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
+
+  --color-brand: #c8102e;
+  --color-brand-strong: #8a0b20;
+  --color-brand-soft: #ffb3d1;
+  --color-hot: #ff2e88;
+  --color-cherry: #c8102e;
+  --color-tint: #ffb3d1;
+  --color-acid: #d9f45a;
+  --color-paper: #fff8f0;
+  --color-ink: #2a1215;
+  --color-muted: #6b3a44;
+  --color-line: #e8a6be;
+  --color-canvas: #ffe4ee;
+
+  /* "branco" vira papel creme */
+  --color-white: #fff8f0;
+
+  --color-stone-50: oklch(0.975 0.018 355);
+  --color-stone-100: oklch(0.95 0.03 355);
+  --color-stone-200: oklch(0.9 0.05 355);
+  --color-stone-300: oklch(0.83 0.07 355);
+  --color-stone-400: oklch(0.6 0.07 5);
+  --color-stone-500: oklch(0.52 0.075 8);
+  --color-stone-600: oklch(0.44 0.07 10);
+  --color-stone-700: oklch(0.36 0.06 12);
+  --color-stone-800: oklch(0.28 0.05 15);
+  --color-stone-900: oklch(0.22 0.04 18);
+  --color-stone-950: oklch(0.16 0.03 18);
+
+  --color-slate-50: var(--color-stone-50);
+  --color-slate-100: var(--color-stone-100);
+  --color-slate-200: var(--color-stone-200);
+  --color-slate-300: var(--color-stone-300);
+  --color-slate-400: var(--color-stone-400);
+  --color-slate-500: var(--color-stone-500);
+  --color-slate-600: var(--color-stone-600);
+  --color-slate-700: var(--color-stone-700);
+  --color-slate-800: var(--color-stone-800);
+  --color-slate-900: var(--color-stone-900);
+  --color-slate-950: var(--color-stone-950);
+
+  --color-emerald-50: oklch(0.97 0.05 125);
+  --color-emerald-100: oklch(0.94 0.09 122);
+  --color-emerald-200: oklch(0.9 0.13 120);
+  --color-emerald-300: oklch(0.85 0.16 118);
+  --color-emerald-400: oklch(0.72 0.16 125);
+  --color-emerald-500: oklch(0.6 0.15 135);
+  --color-emerald-600: oklch(0.5 0.13 140);
+  --color-emerald-700: oklch(0.42 0.11 142);
+  --color-emerald-800: oklch(0.35 0.09 145);
+  --color-emerald-900: oklch(0.29 0.07 145);
+  --color-emerald-950: oklch(0.2 0.05 145);
+
+  --color-amber-50: oklch(0.975 0.02 80);
+  --color-amber-100: oklch(0.945 0.04 80);
+  --color-amber-200: oklch(0.9 0.06 80);
+  --color-amber-300: oklch(0.83 0.08 78);
+  --color-amber-400: oklch(0.74 0.1 75);
+  --color-amber-500: oklch(0.66 0.11 72);
+  --color-amber-600: oklch(0.56 0.1 68);
+  --color-amber-700: oklch(0.48 0.085 65);
+  --color-amber-800: oklch(0.4 0.07 62);
+  --color-amber-900: oklch(0.33 0.055 60);
+  --color-amber-950: oklch(0.23 0.04 60);
+
+  --color-rose-50: oklch(0.97 0.025 355);
+  --color-rose-100: oklch(0.94 0.05 355);
+  --color-rose-200: oklch(0.88 0.09 355);
+  --color-rose-300: oklch(0.8 0.14 355);
+  --color-rose-400: oklch(0.7 0.2 0);
+  --color-rose-500: oklch(0.64 0.24 0);
+  --color-rose-600: oklch(0.55 0.22 18);
+  --color-rose-700: oklch(0.48 0.2 22);
+  --color-rose-800: oklch(0.4 0.16 22);
+  --color-rose-900: oklch(0.32 0.12 20);
+  --color-rose-950: oklch(0.22 0.08 20);
+
+  --color-pink-50: var(--color-rose-50);
+  --color-pink-100: var(--color-rose-100);
+  --color-pink-200: var(--color-rose-200);
+  --color-pink-300: var(--color-rose-300);
+  --color-pink-400: var(--color-rose-400);
+  --color-pink-500: var(--color-rose-500);
+  --color-pink-600: var(--color-rose-600);
+  --color-pink-700: var(--color-rose-700);
+  --color-pink-800: var(--color-rose-800);
+  --color-pink-900: var(--color-rose-900);
+
+  --color-orange-50: var(--color-amber-50);
+  --color-orange-100: var(--color-amber-100);
+  --color-orange-200: var(--color-amber-200);
+  --color-orange-300: var(--color-amber-300);
+  --color-orange-400: var(--color-amber-400);
+  --color-orange-500: var(--color-amber-500);
+  --color-orange-600: var(--color-amber-600);
+  --color-orange-700: var(--color-amber-700);
+  --color-orange-800: var(--color-amber-800);
+  --color-orange-900: var(--color-amber-900);
+
+  --color-yellow-50: var(--color-amber-50);
+  --color-yellow-100: var(--color-amber-100);
+  --color-yellow-200: var(--color-amber-200);
+  --color-yellow-300: var(--color-amber-300);
+  --color-yellow-400: var(--color-amber-400);
+  --color-yellow-500: var(--color-amber-500);
+  --color-yellow-600: var(--color-amber-600);
+  --color-yellow-700: var(--color-amber-700);
+  --color-yellow-800: var(--color-amber-800);
+  --color-yellow-900: var(--color-amber-900);
+
+  --color-green-50: var(--color-emerald-50);
+  --color-green-100: var(--color-emerald-100);
+  --color-green-200: var(--color-emerald-200);
+  --color-green-300: var(--color-emerald-300);
+  --color-green-400: var(--color-emerald-400);
+  --color-green-500: var(--color-emerald-500);
+  --color-green-600: var(--color-emerald-600);
+  --color-green-700: var(--color-emerald-700);
+  --color-green-800: var(--color-emerald-800);
+  --color-green-900: var(--color-emerald-900);
+  --color-lime-50: var(--color-emerald-50);
+  --color-lime-100: var(--color-emerald-100);
+  --color-lime-200: var(--color-emerald-200);
+  --color-lime-300: var(--color-emerald-300);
+  --color-lime-400: var(--color-emerald-400);
+  --color-lime-500: var(--color-emerald-500);
+  --color-lime-600: var(--color-emerald-600);
+  --color-lime-700: var(--color-emerald-700);
+
+  /* Decorative hues collapse into neutrals */
+  --color-indigo-50: var(--color-stone-50);
+  --color-indigo-100: var(--color-stone-100);
+  --color-indigo-200: var(--color-stone-200);
+  --color-indigo-300: var(--color-stone-300);
+  --color-indigo-400: var(--color-stone-400);
+  --color-indigo-500: var(--color-stone-500);
+  --color-indigo-600: var(--color-stone-600);
+  --color-indigo-700: var(--color-stone-700);
+  --color-indigo-800: var(--color-stone-800);
+  --color-indigo-900: var(--color-stone-900);
+  --color-indigo-950: var(--color-stone-950);
+  --color-blue-50: var(--color-stone-50);
+  --color-blue-100: var(--color-stone-100);
+  --color-blue-200: var(--color-stone-200);
+  --color-blue-300: var(--color-stone-300);
+  --color-blue-400: var(--color-stone-400);
+  --color-blue-500: var(--color-stone-500);
+  --color-blue-600: var(--color-stone-600);
+  --color-blue-700: var(--color-stone-700);
+  --color-blue-800: var(--color-stone-800);
+  --color-blue-900: var(--color-stone-900);
+  --color-sky-50: var(--color-stone-50);
+  --color-sky-100: var(--color-stone-100);
+  --color-sky-200: var(--color-stone-200);
+  --color-sky-300: var(--color-stone-300);
+  --color-sky-400: var(--color-stone-400);
+  --color-sky-500: var(--color-stone-500);
+  --color-sky-600: var(--color-stone-600);
+  --color-sky-700: var(--color-stone-700);
+  --color-sky-800: var(--color-stone-800);
+  --color-sky-900: var(--color-stone-900);
+  --color-teal-50: var(--color-stone-50);
+  --color-teal-100: var(--color-stone-100);
+  --color-teal-200: var(--color-stone-200);
+  --color-teal-300: var(--color-stone-300);
+  --color-teal-400: var(--color-stone-400);
+  --color-teal-500: var(--color-stone-500);
+  --color-teal-600: var(--color-stone-600);
+  --color-teal-700: var(--color-stone-700);
+  --color-teal-800: var(--color-stone-800);
+  --color-teal-900: var(--color-stone-900);
+  --color-purple-50: var(--color-stone-50);
+  --color-purple-100: var(--color-stone-100);
+  --color-purple-200: var(--color-stone-200);
+  --color-purple-300: var(--color-stone-300);
+  --color-purple-400: var(--color-stone-400);
+  --color-purple-500: var(--color-stone-500);
+  --color-purple-600: var(--color-stone-600);
+  --color-purple-700: var(--color-stone-700);
+  --color-purple-800: var(--color-stone-800);
+  --color-purple-900: var(--color-stone-900);
+  --color-violet-50: var(--color-stone-50);
+  --color-violet-100: var(--color-stone-100);
+  --color-violet-200: var(--color-stone-200);
+  --color-violet-300: var(--color-stone-300);
+  --color-violet-400: var(--color-stone-400);
+  --color-violet-500: var(--color-stone-500);
+  --color-violet-600: var(--color-stone-600);
+  --color-violet-700: var(--color-stone-700);
+  --color-violet-800: var(--color-stone-800);
+  --color-violet-900: var(--color-stone-900);
+  --color-cyan-50: var(--color-stone-50);
+  --color-cyan-100: var(--color-stone-100);
+  --color-cyan-200: var(--color-stone-200);
+  --color-cyan-500: var(--color-stone-500);
+  --color-cyan-600: var(--color-stone-600);
+  --color-cyan-700: var(--color-stone-700);
+  --color-fuchsia-50: var(--color-rose-50);
+  --color-fuchsia-100: var(--color-rose-100);
+  --color-fuchsia-500: var(--color-rose-500);
+  --color-fuchsia-600: var(--color-rose-600);
+  --color-fuchsia-700: var(--color-rose-700);
+
+  --shadow-2xs: 1px 1px 0 0 #2a1215;
+  --shadow-xs: 2px 2px 0 0 #2a1215;
+  --shadow-sm: 3px 3px 0 0 #2a1215;
+  --shadow-md: 4px 4px 0 0 #2a1215;
+  --shadow-lg: 6px 6px 0 0 #2a1215;
+  --shadow-xl: 8px 8px 0 0 #2a1215;
+  --shadow-2xl: 10px 10px 0 0 #2a1215;
+}
+
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    background-color: #faf8f5;
-    color: #212021;
-    letter-spacing: -0.012em;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    /* pontinhos de papel de caderno */
+    background-image: radial-gradient(var(--color-line) 1px, transparent 1.4px);
+    background-size: 20px 20px;
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-hot);
+    outline-offset: 2px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-stone-400);
+  }
 }
 
-.font-serif-title {
-  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+/* Numbers line up in tables, metrics and dates */
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 
+/* Títulos editoriais: Instrument Serif sempre em itálico */
+.font-display {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Títulos de cartão herdados do protótipo viram serifa editorial em itálico */
+.font-serif-title,
 .font-editorial {
-  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .font-sans-ui {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-/* Tabular figures for financial and metric numbers */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans);
 }
 
 @utility eyebrow {
-  font-size: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #a8a29e;
-  font-weight: 700;
+  color: var(--color-muted);
 }
 
 .eyebrow-lds {
-  font-family: 'Inter', system-ui, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 @utility heading-display {
-  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  font-size: 1.875rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  color: #1c1917;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--color-ink);
 }
 
 @utility surface {
-  background-color: #ffffff;
-  border: 1px solid #ece8e1;
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  border-radius: 0.75rem;
+  box-shadow: 5px 5px 0 0 var(--color-ink);
 }
 
 @utility field {
   width: 100%;
-  min-height: 2.375rem;
-  border-radius: 0.75rem;
-  border: 1px solid #ece8e1;
-  background-color: #ffffff;
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-paper);
   padding: 0.5rem 0.75rem;
-  font-size: 0.8125rem;
-  color: #1c1917;
+  font-size: 0.875rem;
+  color: var(--color-ink);
 }
 
-/* High Density custom scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e2ddd5;
+  background: var(--color-hot);
+  border: 2px solid transparent;
+  background-clip: padding-box;
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #c8c0b5;
+
+/* ───────── zine kit ───────── */
+
+.font-hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+}
+
+@layer components {
+/* rótulo de arquivo: mono, caixa alta, espaçado */
+.zine-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* sticker em pílula com contorno e sombra dura */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3em 0.9em;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+  background: var(--color-acid);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.sticker--pink { background: var(--color-hot); }
+.sticker--cherry { background: var(--color-cherry); color: var(--color-paper); }
+.sticker--paper { background: var(--color-paper); }
+.sticker--tint { background: var(--color-tint); }
+
+/* xadrez da marca */
+.checker {
+  background: repeating-conic-gradient(var(--color-cherry) 0 25%, var(--color-hot) 0 50%) 0 0 / 24px 24px;
+}
+.checker--soft {
+  background: repeating-conic-gradient(var(--color-ink) 0 25%, var(--color-tint) 0 50%) 0 0 / 24px 24px;
+}
+
+/* fita adesiva lima */
+.tape {
+  position: absolute;
+  width: 84px;
+  height: 22px;
+  background: rgb(217 244 90 / 0.8);
+  border-left: 2px dashed rgb(42 18 21 / 0.15);
+  border-right: 2px dashed rgb(42 18 21 / 0.15);
+  pointer-events: none;
+}
+
+/* faixa que corre: ticker y2k */
+@keyframes zine-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  min-width: max-content;
+  animation: zine-marquee 28s linear infinite;
+}
+
+@keyframes zine-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.75) rotate(25deg); opacity: 0.7; }
+}
+.twinkle { display: inline-block; animation: zine-twinkle 2.4s ease-in-out infinite; }
+}
+
+/*
+ * Todo cartão de papel do app (borda + canto arredondado grande) vira recorte colado:
+ * contorno cacau de 2px e sombra dura, sem desfoque.
+ */
+:where(.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-lg).border:not(.border-0):not(.border-dashed) {
+  border-width: 2px;
+}
+:where(.rounded-xl, .rounded-2xl, .rounded-3xl).border:not(.shadow-none):not(.border-dashed) {
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+}
+
+/* campos e botões com contorno mais firme */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]).border,
+select.border,
+textarea.border {
+  border-width: 2px;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-hot);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
